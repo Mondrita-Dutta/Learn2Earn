@@ -47,7 +47,12 @@ export function PauseModal({ isOpen, onClose }: PauseModalProps) {
               </button>
               
               <button 
-                onClick={() => navigate('/dashboard/challenges')}
+                onClick={() => {
+                  sessionStorage.removeItem('quizState')
+                  sessionStorage.removeItem('quizFlowState')
+                  sessionStorage.removeItem('quizQuestions')
+                  navigate('/dashboard/challenges')
+                }}
                 className="w-full py-4 rounded-xl font-semibold text-danger bg-danger/10 hover:bg-danger/20 transition-colors flex items-center justify-center gap-2"
               >
                 <LogOut className="w-4 h-4" />

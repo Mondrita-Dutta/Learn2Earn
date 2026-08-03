@@ -1,6 +1,6 @@
-import { useState } from "react"
+import { useState, useMemo } from "react"
 import { motion } from "framer-motion"
-import { Search } from "lucide-react"
+import { Search, X } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 import { TopicCard } from "@/components/challenges/TopicCard"
 import { dummyTopics } from "@/lib/dummy-topics"
@@ -23,12 +23,12 @@ export function ChallengesPage() {
   const [activeFilter, setActiveFilter] = useState("All")
   const navigate = useNavigate()
 
-  const filteredTopics = dummyTopics.filter(topic => {
+  const filteredTopics = useMemo(() => dummyTopics.filter(topic => {
     const matchesSearch = topic.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
                           topic.description.toLowerCase().includes(searchQuery.toLowerCase())
     const matchesFilter = activeFilter === "All" || topic.category === activeFilter
     return matchesSearch && matchesFilter
-  })
+  }), [searchQuery, activeFilter])
 
   return (
     <div className="flex flex-col h-full w-full relative max-w-7xl mx-auto">
@@ -50,8 +50,16 @@ export function ChallengesPage() {
             placeholder="Search topics..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-card border border-white/5 rounded-2xl pl-12 pr-4 py-3.5 text-white placeholder:text-zinc-500 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all shadow-lg"
+            className="w-full bg-card border border-white/5 rounded-2xl pl-12 pr-12 py-3.5 text-white placeholder:text-zinc-500 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all shadow-lg"
           />
+          {searchQuery.length > 0 && (
+            <button 
+              onClick={() => setSearchQuery("")}
+              className="absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-zinc-300 transition-colors"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
         </div>
 
         <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none mask-fade-edges">

@@ -103,6 +103,19 @@ export function ActiveQuiz({ questions, onComplete }: ActiveQuizProps) {
               transition={{ duration: 0.3 }}
             />
           </div>
+
+          {/* Mobile Stats Row (Hidden on Desktop) */}
+          <div className="flex items-center justify-between xl:hidden mt-4 bg-white/5 border border-white/5 rounded-xl p-3">
+            <div className="flex flex-col">
+              <span className="text-[10px] text-zinc-500 uppercase">Est. Reward</span>
+              <span className="text-sm font-bold text-success">~12.5 XLM</span>
+            </div>
+            <div className="w-px h-8 bg-white/10" />
+            <div className="flex flex-col text-right">
+              <span className="text-[10px] text-zinc-500 uppercase">Accuracy</span>
+              <span className="text-sm font-bold text-primary">85%</span>
+            </div>
+          </div>
         </div>
 
         {/* Question Card */}

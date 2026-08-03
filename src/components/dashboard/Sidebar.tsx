@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom"
-import { motion } from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion"
 import {
   BrainCircuit,
   LayoutDashboard,
@@ -10,10 +10,16 @@ import {
   History,
   User,
   Settings,
-  LogOut
+  LogOut,
+  X
 } from "lucide-react"
 
-export function Sidebar() {
+interface SidebarProps {
+  isOpen?: boolean
+  onClose?: () => void
+}
+
+export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
   const location = useLocation()
 
   const navItems = [
@@ -28,16 +34,40 @@ export function Sidebar() {
   ]
 
   return (
-    <aside className="w-64 h-screen border-r border-white/5 bg-background/50 backdrop-blur-xl flex flex-col fixed left-0 top-0 hidden lg:flex">
-      {/* Logo */}
-      <div className="h-16 flex items-center px-6 border-b border-white/5">
-        <Link to="/" className="flex items-center gap-2 group">
-          <div className="bg-primary/10 p-2 rounded-xl group-hover:bg-primary/20 transition-colors">
-            <BrainCircuit className="w-5 h-5 text-primary" />
-          </div>
-          <span className="font-bold text-lg tracking-tight">Learn2Earn</span>
-        </Link>
-      </div>
+    <>
+      {/* Mobile Overlay */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="fixed inset-0 bg-background/80 backdrop-blur-sm z-40 lg:hidden"
+          />
+        )}
+      </AnimatePresence>
+
+      <aside className={`
+        w-64 h-screen border-r border-white/5 bg-background/95 lg:bg-background/50 backdrop-blur-xl flex flex-col 
+        fixed left-0 top-0 z-50 transition-transform duration-300 ease-in-out
+        ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+      `}>
+        {/* Logo */}
+        <div className="h-16 flex items-center justify-between px-6 border-b border-white/5 shrink-0">
+          <Link to="/" onClick={onClose} className="flex items-center gap-2 group">
+            <div className="bg-primary/10 p-2 rounded-xl group-hover:bg-primary/20 transition-colors">
+              <BrainCircuit className="w-5 h-5 text-primary" />
+            </div>
+            <span className="font-bold text-lg tracking-tight">Learn2Earn</span>
+          </Link>
+          <button 
+            onClick={onClose}
+            className="lg:hidden w-8 h-8 flex items-center justify-center rounded-xl hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
 
       {/* Nav Items */}
       <nav className="flex-1 overflow-y-auto py-6 px-4 flex flex-col gap-2">
@@ -88,5 +118,6 @@ export function Sidebar() {
         </div>
       </div>
     </aside>
+    </>
   )
 }

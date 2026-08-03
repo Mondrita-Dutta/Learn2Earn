@@ -1,10 +1,21 @@
-import { Bell, Search, Sun } from "lucide-react"
+import { Bell, Search, Sun, Menu } from "lucide-react"
 
-export function TopNav() {
+interface TopNavProps {
+  onMenuClick: () => void
+}
+
+export function TopNav({ onMenuClick }: TopNavProps) {
   return (
     <header className="h-16 border-b border-white/5 bg-background/50 backdrop-blur-xl flex items-center justify-between px-6 sticky top-0 z-40">
       <div className="flex items-center gap-4">
-        <h1 className="text-xl font-bold text-white tracking-tight">Dashboard</h1>
+        <button 
+          onClick={onMenuClick}
+          className="lg:hidden w-10 h-10 -ml-2 flex items-center justify-center rounded-xl hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
+          aria-label="Open menu"
+        >
+          <Menu className="w-5 h-5" />
+        </button>
+        <h1 className="text-xl font-bold text-white tracking-tight hidden sm:block">Dashboard</h1>
       </div>
 
       <div className="flex items-center gap-4">

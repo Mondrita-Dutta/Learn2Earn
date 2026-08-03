@@ -70,7 +70,12 @@ export function ReadyScreen({ topic, difficulty, questionCount, fee, reward, onS
 
         <div className="flex w-full gap-4">
           <button 
-            onClick={() => navigate('/dashboard/challenges')}
+            onClick={() => {
+              sessionStorage.removeItem('quizState')
+              sessionStorage.removeItem('quizFlowState')
+              sessionStorage.removeItem('quizQuestions')
+              navigate('/dashboard/challenges')
+            }}
             className="flex-1 py-4 rounded-xl font-semibold text-white bg-white/5 hover:bg-white/10 transition-colors border border-white/10 flex items-center justify-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
