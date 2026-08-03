@@ -1,5 +1,6 @@
 import { motion } from "framer-motion"
 import { ArrowRight, Sparkles } from "lucide-react"
+import { Link } from "react-router-dom"
 
 export function Hero() {
   return (
@@ -43,13 +44,13 @@ export function Hero() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
-          <button className="w-full sm:w-auto flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-full font-medium transition-all shadow-[0_0_30px_rgba(109,93,246,0.4)] hover:shadow-[0_0_50px_rgba(109,93,246,0.6)] group">
+          <Link to="/dashboard" className="w-full sm:w-auto flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-full font-medium transition-all shadow-[0_0_30px_rgba(109,93,246,0.4)] hover:shadow-[0_0_50px_rgba(109,93,246,0.6)] group">
             Start Earning
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </button>
-          <button className="w-full sm:w-auto glass hover:bg-white/10 text-white px-8 py-4 rounded-full font-medium transition-colors border border-white/10">
+          </Link>
+          <a href="#leaderboard" className="w-full sm:w-auto glass hover:bg-white/10 text-white px-8 py-4 rounded-full text-center font-medium transition-colors border border-white/10">
             View Leaderboard
-          </button>
+          </a>
         </motion.div>
       </div>
     </section>
