@@ -2,15 +2,25 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
 import { LandingPage } from "@/pages/LandingPage"
 import { DashboardLayout } from "@/components/dashboard/Layout"
 import { Dashboard } from "@/pages/Dashboard"
+import { ChallengesPage } from "@/pages/Challenges"
+import { QuizLayout } from "@/components/quiz/QuizLayout"
+import { QuizFlow } from "@/pages/QuizFlow"
 
 function App() {
   return (
     <Router>
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        
+        {/* Main Dashboard routes */}
         <Route path="/dashboard" element={<DashboardLayout />}>
           <Route index element={<Dashboard />} />
-          {/* Placeholder for other routes */}
+          <Route path="challenges" element={<ChallengesPage />} />
+        </Route>
+
+        {/* Dedicated Challenge/Quiz Flow route */}
+        <Route path="/challenge" element={<QuizLayout />}>
+          <Route path=":topicId" element={<QuizFlow />} />
         </Route>
       </Routes>
     </Router>
