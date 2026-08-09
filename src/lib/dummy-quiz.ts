@@ -14,6 +14,7 @@ export interface QuizQuestion {
   correctOptionId: string
   category: string
   difficulty: "Easy" | "Medium" | "Hard"
+  explanation?: string
 }
 
 // Function to generate a dummy quiz based on parameters

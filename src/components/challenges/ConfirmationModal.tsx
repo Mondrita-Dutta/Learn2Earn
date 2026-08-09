@@ -103,9 +103,10 @@ export function ConfirmationModal({
                 className="flex-[2] flex items-center justify-center gap-2 py-4 rounded-xl font-semibold text-white bg-primary hover:bg-primary/90 transition-all shadow-[0_0_20px_rgba(109,93,246,0.3)] hover:shadow-[0_0_30px_rgba(109,93,246,0.5)]"
                 onClick={() => {
                   onClose()
+                  const { icon, ...topicWithoutIcon } = topic
                   navigate(`/challenge/${topic.id}`, { 
                     state: { 
-                      topic, 
+                      topic: topicWithoutIcon, 
                       difficulty, 
                       questionCount, 
                       fee, 
