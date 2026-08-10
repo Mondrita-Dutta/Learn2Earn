@@ -4,6 +4,7 @@ import { DashboardLayout } from "@/components/dashboard/Layout"
 import { Dashboard } from "@/pages/Dashboard"
 import { ChallengesPage } from "@/pages/Challenges"
 import { TopicDetails } from "@/pages/TopicDetails"
+import { Leaderboard } from "@/pages/Leaderboard"
 import { QuizLayout } from "@/components/quiz/QuizLayout"
 import { QuizFlow } from "@/pages/QuizFlow"
 
@@ -18,6 +19,7 @@ function App() {
           <Route index element={<Dashboard />} />
           <Route path="challenges" element={<ChallengesPage />} />
           <Route path="challenges/:topicId" element={<TopicDetails />} />
+          <Route path="leaderboard" element={<Leaderboard />} />
         </Route>
 
         {/* Dedicated Challenge/Quiz Flow route */}
