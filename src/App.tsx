@@ -7,6 +7,7 @@ import { TopicDetails } from "@/pages/TopicDetails"
 import { Leaderboard } from "@/pages/Leaderboard"
 import { Profile } from "@/pages/Profile"
 import { Rewards } from "@/pages/Rewards"
+import { Settings } from "@/pages/Settings"
 import { QuizLayout } from "@/components/quiz/QuizLayout"
 import { QuizFlow } from "@/pages/QuizFlow"
 
@@ -24,6 +25,7 @@ function App() {
           <Route path="leaderboard" element={<Leaderboard />} />
           <Route path="profile" element={<Profile />} />
           <Route path="rewards" element={<Rewards />} />
+          <Route path="settings" element={<Settings />} />
         </Route>
 
         {/* Dedicated Challenge/Quiz Flow route */}

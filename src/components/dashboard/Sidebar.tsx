@@ -73,7 +73,9 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
       {/* Nav Items */}
       <nav className="flex-1 overflow-y-auto py-6 px-4 flex flex-col gap-2">
         {navItems.map((item) => {
-          const isActive = location.pathname === item.href
+          const isActive = item.href === "/dashboard" 
+            ? location.pathname === "/dashboard" 
+            : location.pathname.startsWith(item.href)
           
           return (
             <Link

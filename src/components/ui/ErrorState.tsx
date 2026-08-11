@@ -5,12 +5,16 @@ interface ErrorStateProps {
   title?: string
   message?: string
   onRetry?: () => void
+  secondaryLabel?: string
+  onSecondaryAction?: () => void
 }
 
 export function ErrorState({ 
   title = "Something went wrong", 
   message = "We couldn't load this data right now. Please try again later.",
-  onRetry
+  onRetry,
+  secondaryLabel,
+  onSecondaryAction
 }: ErrorStateProps) {
   return (
     <motion.div 
@@ -25,14 +29,24 @@ export function ErrorState({
       <p className="text-danger/70 mb-6 max-w-sm">
         {message}
       </p>
-      {onRetry && (
-        <button 
-          onClick={onRetry}
-          className="px-6 py-2.5 bg-danger/10 hover:bg-danger/20 text-danger rounded-xl font-medium transition-colors"
-        >
-          Try Again
-        </button>
-      )}
+      <div className="flex items-center gap-3">
+        {onRetry && (
+          <button 
+            onClick={onRetry}
+            className="px-6 py-2.5 bg-danger hover:bg-danger/90 text-white rounded-xl font-medium transition-colors"
+          >
+            Try Again
+          </button>
+        )}
+        {secondaryLabel && onSecondaryAction && (
+          <button 
+            onClick={onSecondaryAction}
+            className="px-6 py-2.5 bg-danger/10 hover:bg-danger/20 text-danger rounded-xl font-medium transition-colors"
+          >
+            {secondaryLabel}
+          </button>
+        )}
+      </div>
     </motion.div>
   )
 }

@@ -119,7 +119,7 @@ export function generateMockLeaderboard(
   // Topic filter simulation (just drops random users to simulate filtering)
   if (topicFilter !== "All Topics") {
     const topicSeed = topicFilter.length;
-    users = users.filter((u, i) => seedRandom(topicSeed + i) > 0.4);
+    users = users.filter((_u, i) => seedRandom(topicSeed + i) > 0.4);
   }
 
   return users;
