@@ -40,7 +40,7 @@ export function Leaderboard() {
   const restUsers = users.slice(3)
 
   return (
-    <div className="min-h-screen bg-background text-zinc-200 font-sans selection:bg-primary/30 p-4 md:p-8 pb-32 max-w-7xl mx-auto">
+    <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/30 p-4 md:p-8 pb-32 max-w-7xl mx-auto">
       
       {/* Header Section */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
@@ -48,7 +48,7 @@ export function Leaderboard() {
           <motion.h1 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-3xl md:text-4xl font-black text-white tracking-tight mb-2"
+            className="text-3xl md:text-4xl font-black text-foreground tracking-tight mb-2"
           >
             Leaderboard
           </motion.h1>
@@ -56,7 +56,7 @@ export function Leaderboard() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-zinc-400"
+            className="text-foreground-muted"
           >
             Compete with learners around the world, climb the rankings, and prove your skills.
           </motion.p>
@@ -75,7 +75,7 @@ export function Leaderboard() {
         {/* Main Column */}
         <div className="lg:col-span-2 space-y-8 relative">
           
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-card border border-white/5 p-4 rounded-3xl">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-card border border-border-subtle p-4 rounded-3xl">
             <RankingMetricSelector selected={metric} onChange={setMetric} />
           </div>
 
@@ -97,12 +97,12 @@ export function Leaderboard() {
               >
                 {/* Skeleton Loading */}
                 <div className="flex justify-center gap-4 mb-8">
-                  <div className="w-24 h-32 bg-white/5 rounded-t-xl animate-pulse" />
-                  <div className="w-32 h-40 bg-white/5 rounded-t-xl animate-pulse" />
-                  <div className="w-24 h-28 bg-white/5 rounded-t-xl animate-pulse" />
+                  <div className="w-24 h-32 bg-surface rounded-t-xl animate-pulse" />
+                  <div className="w-32 h-40 bg-surface rounded-t-xl animate-pulse" />
+                  <div className="w-24 h-28 bg-surface rounded-t-xl animate-pulse" />
                 </div>
                 {[...Array(5)].map((_, i) => (
-                  <div key={i} className="h-20 bg-white/5 rounded-2xl animate-pulse" />
+                  <div key={i} className="h-20 bg-surface rounded-2xl animate-pulse" />
                 ))}
               </motion.div>
             ) : users.length === 0 ? (
@@ -111,13 +111,13 @@ export function Leaderboard() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
-                className="flex flex-col items-center justify-center py-20 px-4 text-center bg-card border border-white/5 rounded-3xl"
+                className="flex flex-col items-center justify-center py-20 px-4 text-center bg-card border border-border-subtle rounded-3xl"
               >
-                <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mb-4">
-                  <Search className="w-8 h-8 text-zinc-500" />
+                <div className="w-16 h-16 rounded-2xl bg-surface flex items-center justify-center mb-4">
+                  <Search className="w-8 h-8 text-foreground-subtle" />
                 </div>
-                <h3 className="text-xl font-bold text-white mb-2">No learners found</h3>
-                <p className="text-zinc-400 mb-6 max-w-sm">
+                <h3 className="text-xl font-bold text-foreground mb-2">No learners found</h3>
+                <p className="text-foreground-muted mb-6 max-w-sm">
                   We couldn't find anyone matching your search or filter criteria. Try adjusting your terms.
                 </p>
                 <button 
@@ -125,7 +125,7 @@ export function Leaderboard() {
                     setSearchQuery("")
                     setTopicFilter("All Topics")
                   }}
-                  className="px-6 py-2.5 bg-white/5 hover:bg-white/10 text-white rounded-xl font-medium transition-colors"
+                  className="px-6 py-2.5 bg-surface hover:bg-surface-elevated text-foreground rounded-xl font-medium transition-colors"
                 >
                   Clear Filters
                 </button>

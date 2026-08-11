@@ -13,6 +13,7 @@ import {
   LogOut,
   X
 } from "lucide-react"
+import { ThemeToggle } from "@/components/ui/ThemeToggle"
 
 interface SidebarProps {
   isOpen?: boolean
@@ -49,12 +50,12 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
       </AnimatePresence>
 
       <aside className={`
-        w-64 h-screen border-r border-white/5 bg-background/95 lg:bg-background/50 backdrop-blur-xl flex flex-col 
+        w-64 h-screen border-r border-border-subtle bg-background/95 lg:bg-background/50 backdrop-blur-xl flex flex-col 
         fixed left-0 top-0 z-50 transition-transform duration-300 ease-in-out
         ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
       `}>
         {/* Logo */}
-        <div className="h-16 flex items-center justify-between px-6 border-b border-white/5 shrink-0">
+        <div className="h-16 flex items-center justify-between px-6 border-b border-border-subtle shrink-0">
           <Link to="/" onClick={onClose} className="flex items-center gap-2 group">
             <div className="bg-primary/10 p-2 rounded-xl group-hover:bg-primary/20 transition-colors">
               <BrainCircuit className="w-5 h-5 text-primary" />
@@ -63,7 +64,7 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
           </Link>
           <button 
             onClick={onClose}
-            className="lg:hidden w-8 h-8 flex items-center justify-center rounded-xl hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
+            className="lg:hidden w-8 h-8 flex items-center justify-center rounded-xl hover:bg-surface-elevated text-foreground-muted hover:text-foreground transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -88,10 +89,10 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
                   transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 />
               )}
-              <div className={`relative z-10 transition-colors ${isActive ? "text-primary" : "text-zinc-400 group-hover:text-zinc-200"}`}>
+              <div className={`relative z-10 transition-colors ${isActive ? "text-primary" : "text-foreground-muted group-hover:text-foreground"}`}>
                 {item.icon}
               </div>
-              <span className={`relative z-10 transition-colors ${isActive ? "text-white" : "text-zinc-400 group-hover:text-zinc-200"}`}>
+              <span className={`relative z-10 transition-colors ${isActive ? "text-foreground" : "text-foreground-muted group-hover:text-foreground"}`}>
                 {item.name}
               </span>
             </Link>
@@ -100,15 +101,16 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
       </nav>
 
       {/* Connected Wallet */}
-      <div className="p-4 border-t border-white/5">
-        <div className="bg-card border border-white/5 p-4 rounded-xl flex flex-col gap-3">
+      <div className="p-4 border-t border-border-subtle">
+        <div className="bg-card border border-border-subtle p-4 rounded-xl flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
-              <span className="text-xs font-medium text-zinc-400">Connected</span>
+              <span className="text-xs font-medium text-foreground-muted">Connected</span>
             </div>
+            <ThemeToggle />
           </div>
-          <div className="font-mono text-sm text-zinc-300 truncate">
+          <div className="font-mono text-sm text-foreground-muted truncate">
             GB7R...4K9X
           </div>
           <button className="flex items-center gap-2 text-xs text-danger hover:text-danger/80 transition-colors mt-1 font-medium">

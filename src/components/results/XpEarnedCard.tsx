@@ -15,7 +15,7 @@ export function XpEarnedCard({ xp }: XpEarnedCardProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.1 }}
-      className="bg-card border border-white/5 rounded-3xl p-6 relative overflow-hidden"
+      className="bg-card border border-border-subtle rounded-3xl p-6 relative overflow-hidden"
     >
       <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-[50px] rounded-full pointer-events-none" />
       
@@ -25,8 +25,8 @@ export function XpEarnedCard({ xp }: XpEarnedCardProps) {
             <Sparkles className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <h3 className="text-white font-bold tracking-tight">Experience</h3>
-            <span className="text-sm text-zinc-400">Level Progression</span>
+            <h3 className="text-foreground font-bold tracking-tight">Experience</h3>
+            <span className="text-sm text-foreground-muted">Level Progression</span>
           </div>
         </div>
         <div className="flex items-center gap-2 bg-primary/10 text-primary px-3 py-1.5 rounded-full">
@@ -43,26 +43,26 @@ export function XpEarnedCard({ xp }: XpEarnedCardProps) {
         >
           <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-30 mix-blend-overlay pointer-events-none" />
           <span className="text-primary font-bold block mb-1">🎉 Level Up!</span>
-          <span className="text-white text-sm">You are now Level {xp.currentLevel}</span>
+          <span className="text-foreground text-sm">You are now Level {xp.currentLevel}</span>
         </motion.div>
       )}
 
       <div className="space-y-3 relative z-10">
         <div className="flex items-center justify-between text-sm font-medium">
-          <span className="text-white">Level {xp.currentLevel}</span>
-          <div className="flex items-center gap-1 text-zinc-400">
+          <span className="text-foreground">Level {xp.currentLevel}</span>
+          <div className="flex items-center gap-1 text-foreground-muted">
             <span>{xp.newXp.toLocaleString()}</span>
             <span>/</span>
             <span>{xp.xpForNextLevel.toLocaleString()}</span>
             <ChevronRight className="w-3 h-3 mx-1 text-zinc-600" />
-            <span className="text-white">Level {xp.nextLevel}</span>
+            <span className="text-foreground">Level {xp.nextLevel}</span>
           </div>
         </div>
         
-        <div className="w-full h-3 bg-white/5 rounded-full overflow-hidden relative">
+        <div className="w-full h-3 bg-surface rounded-full overflow-hidden relative">
           {/* Previous Progress */}
           <div 
-            className="absolute top-0 left-0 h-full bg-white/10"
+            className="absolute top-0 left-0 h-full bg-surface-elevated"
             style={{ width: `${Math.min(100, (xp.previousXp / xp.xpForNextLevel) * 100)}%` }}
           />
           {/* New Progress */}
@@ -75,7 +75,7 @@ export function XpEarnedCard({ xp }: XpEarnedCardProps) {
         </div>
         
         <div className="text-right">
-          <span className="text-xs text-zinc-500">{xpNeeded.toLocaleString()} XP until Level {xp.nextLevel}</span>
+          <span className="text-xs text-foreground-subtle">{xpNeeded.toLocaleString()} XP until Level {xp.nextLevel}</span>
         </div>
       </div>
     </motion.div>

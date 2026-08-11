@@ -55,7 +55,6 @@ export function generateMockLeaderboard(
   
   let users: LeaderboardUser[] = mockNames.map((name, index) => {
     const seed = seedBase + index;
-    const isCurrentUser = name === "Alex Morgan"; // Let's make Alex the current user occasionally or just randomly assign
     const accuracy = Math.floor(60 + seedRandom(seed + 1) * 40); // 60-99
     
     let rating: LeaderboardUser["performanceRating"] = "Needs Improvement";
@@ -111,9 +110,9 @@ export function generateMockLeaderboard(
   // Apply search filter
   if (searchQuery) {
     const lowerQuery = searchQuery.toLowerCase();
-    users = users.filter(u => 
-      u.name.toLowerCase().includes(lowerQuery) || 
-      u.username.toLowerCase().includes(lowerQuery)
+    users = users.filter((user) => 
+      user.name.toLowerCase().includes(lowerQuery) || 
+      user.username.toLowerCase().includes(lowerQuery)
     );
   }
 

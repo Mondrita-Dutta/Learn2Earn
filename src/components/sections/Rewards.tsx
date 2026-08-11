@@ -28,10 +28,10 @@ export function Rewards() {
       <div className="container mx-auto px-4 relative z-10">
         <div className="flex flex-col lg:flex-row items-center gap-16">
           <div className="lg:w-1/2">
-            <h2 className="text-3xl md:text-5xl font-bold mb-6 text-white">
+            <h2 className="text-3xl md:text-5xl font-bold mb-6 text-foreground">
               Learn. <span className="text-warning">Earn.</span> Grow.
             </h2>
-            <p className="text-zinc-400 text-lg mb-8 leading-relaxed">
+            <p className="text-foreground-muted text-lg mb-8 leading-relaxed">
               We leverage the speed and low fees of the Stellar blockchain to create a true Learn-to-Earn economy. Your knowledge has real value here.
             </p>
 
@@ -46,13 +46,13 @@ export function Rewards() {
                   className="flex gap-6"
                 >
                   <div className="flex-shrink-0 mt-1">
-                    <div className="bg-white/5 p-3 rounded-xl border border-white/10">
+                    <div className="bg-surface p-3 rounded-xl border border-border-strong">
                       {step.icon}
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold text-white mb-2">{step.title}</h3>
-                    <p className="text-zinc-400 leading-relaxed">{step.description}</p>
+                    <h3 className="text-xl font-semibold text-foreground mb-2">{step.title}</h3>
+                    <p className="text-foreground-muted leading-relaxed">{step.description}</p>
                   </div>
                 </motion.div>
               ))}
@@ -69,10 +69,10 @@ export function Rewards() {
             >
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-warning/0 via-warning to-warning/0 opacity-50" />
               
-              <div className="flex justify-between items-center mb-8 pb-8 border-b border-white/10">
+              <div className="flex justify-between items-center mb-8 pb-8 border-b border-border-strong">
                 <div>
-                  <div className="text-sm text-zinc-400 mb-1">Your Balance</div>
-                  <div className="text-4xl font-bold text-white flex items-center gap-2">
+                  <div className="text-sm text-foreground-muted mb-1">Your Balance</div>
+                  <div className="text-4xl font-bold text-foreground flex items-center gap-2">
                     450.00 <span className="text-warning text-2xl">XLM</span>
                   </div>
                 </div>
@@ -82,15 +82,15 @@ export function Rewards() {
               </div>
 
               <div className="space-y-4">
-                <div className="text-sm font-medium text-zinc-400 mb-4">Recent Transactions</div>
+                <div className="text-sm font-medium text-foreground-muted mb-4">Recent Transactions</div>
                 {[
                   { title: "React Advanced Challenge", amount: "+15.00 XLM", type: "earn" },
                   { title: "Python Basics Challenge", amount: "+10.00 XLM", type: "earn" },
                   { title: "System Design Entry", amount: "-5.00 XLM", type: "spend" },
                 ].map((tx, i) => (
-                  <div key={i} className="flex justify-between items-center p-4 bg-background/50 rounded-xl border border-white/5">
-                    <div className="font-medium text-zinc-200">{tx.title}</div>
-                    <div className={`font-mono font-medium ${tx.type === 'earn' ? 'text-success' : 'text-zinc-500'}`}>
+                  <div key={i} className="flex justify-between items-center p-4 bg-background/50 rounded-xl border border-border-subtle">
+                    <div className="font-medium text-foreground">{tx.title}</div>
+                    <div className={`font-mono font-medium ${tx.type === 'earn' ? 'text-success' : 'text-foreground-subtle'}`}>
                       {tx.amount}
                     </div>
                   </div>

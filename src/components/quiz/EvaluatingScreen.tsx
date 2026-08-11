@@ -53,8 +53,8 @@ export function EvaluatingScreen({ onComplete }: EvaluatingScreenProps) {
           </div>
         </div>
 
-        <h2 className="text-2xl font-bold text-white mb-2 text-center">Evaluating Performance...</h2>
-        <p className="text-zinc-400 text-center text-sm mb-12">
+        <h2 className="text-2xl font-bold text-foreground mb-2 text-center">Evaluating Performance...</h2>
+        <p className="text-foreground-muted text-center text-sm mb-12">
           Hold tight while we securely evaluate your answers and calculate rewards on the Stellar network.
         </p>
 
@@ -81,7 +81,7 @@ export function EvaluatingScreen({ onComplete }: EvaluatingScreenProps) {
                 ) : (
                   <Circle className="w-5 h-5 text-zinc-600" />
                 )}
-                <span className={`text-sm font-medium ${isCompleted ? 'text-white' : 'text-zinc-500'}`}>
+                <span className={`text-sm font-medium ${isCompleted ? 'text-foreground' : 'text-foreground-subtle'}`}>
                   {step}
                 </span>
                 {isCurrent && (

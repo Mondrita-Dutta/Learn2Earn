@@ -26,7 +26,7 @@ export function TopPodium({ topUsers, metric }: TopPodiumProps) {
   const getMovementIcon = (user: LeaderboardUser) => {
     if (user.rankMovement === "up") return <TrendingUp className="w-3 h-3 text-success" />
     if (user.rankMovement === "down") return <TrendingDown className="w-3 h-3 text-danger" />
-    return <Minus className="w-3 h-3 text-zinc-500" />
+    return <Minus className="w-3 h-3 text-foreground-subtle" />
   }
 
   return (
@@ -71,20 +71,20 @@ export function TopPodium({ topUsers, metric }: TopPodiumProps) {
             {/* Rank Icon */}
             <div className={`absolute -top-10 sm:-top-12 z-20 transition-transform ${isFirst ? 'scale-110' : ''}`}>
               {position === 1 && <Crown className="w-10 h-10 sm:w-12 sm:h-12 text-yellow-400 drop-shadow-[0_0_15px_rgba(250,204,21,0.5)]" />}
-              {position === 2 && <Medal className="w-8 h-8 sm:w-10 sm:h-10 text-zinc-300 drop-shadow-[0_0_10px_rgba(212,212,216,0.3)]" />}
+              {position === 2 && <Medal className="w-8 h-8 sm:w-10 sm:h-10 text-foreground-muted drop-shadow-[0_0_10px_rgba(212,212,216,0.3)]" />}
               {position === 3 && <Award className="w-7 h-7 sm:w-8 sm:h-8 text-amber-600 drop-shadow-[0_0_10px_rgba(180,83,9,0.3)]" />}
             </div>
 
             {/* Avatar */}
             <div className={`relative mb-4 z-10 p-1 rounded-full bg-gradient-to-br ${colors[position as 1|2|3]}`}>
               <div className={`${avatarSizes[position as 1|2|3]} rounded-full bg-card overflow-hidden p-1`}>
-                <img src={user.avatar} alt={user.name} className="w-full h-full object-cover rounded-full bg-zinc-800" />
+                <img src={user.avatar} alt={user.name} className="w-full h-full object-cover rounded-full bg-surface-elevated" />
               </div>
             </div>
 
             {/* Podium Base */}
             <div 
-              className={`w-full ${heights[position as 1|2|3]} rounded-t-2xl relative flex flex-col items-center pt-4 sm:pt-6 px-2 text-center overflow-hidden border border-white/5 border-b-0`}
+              className={`w-full ${heights[position as 1|2|3]} rounded-t-2xl relative flex flex-col items-center pt-4 sm:pt-6 px-2 text-center overflow-hidden border border-border-subtle border-b-0`}
               style={{
                 background: `linear-gradient(to bottom, ${glowColors[position as 1|2|3]}, transparent)`
               }}
@@ -94,14 +94,14 @@ export function TopPodium({ topUsers, metric }: TopPodiumProps) {
               <span className={`text-3xl font-black opacity-10 absolute bottom-2`}>#{position}</span>
               
               <div className="relative z-10">
-                <div className="font-bold text-white text-xs sm:text-sm truncate w-full mb-1">
+                <div className="font-bold text-foreground text-xs sm:text-sm truncate w-full mb-1">
                   {user.name.split(" ")[0]}
                 </div>
                 <div className="text-[10px] sm:text-xs text-primary font-bold bg-primary/10 px-2 py-0.5 rounded-full inline-block mb-2">
                   {getMetricValue(user)}
                 </div>
                 
-                <div className="flex items-center justify-center gap-1 text-[10px] text-zinc-400">
+                <div className="flex items-center justify-center gap-1 text-[10px] text-foreground-muted">
                   {getMovementIcon(user)}
                   {user.rankMovement !== "none" && <span>{user.rankChangePositions}</span>}
                 </div>

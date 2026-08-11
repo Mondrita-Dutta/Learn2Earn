@@ -35,12 +35,12 @@ export function Categories() {
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div className="max-w-2xl">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-white">Explore Topics</h2>
-            <p className="text-zinc-400 text-lg">
+            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground">Explore Topics</h2>
+            <p className="text-foreground-muted text-lg">
               Choose from our curated list of technical domains or create a custom challenge.
             </p>
           </div>
-          <button className="whitespace-nowrap px-6 py-3 rounded-full bg-white/5 hover:bg-white/10 text-white font-medium transition-colors border border-white/10">
+          <button className="whitespace-nowrap px-6 py-3 rounded-full bg-surface hover:bg-surface-elevated text-foreground font-medium transition-colors border border-border-strong">
             View All Topics
           </button>
         </div>
@@ -53,13 +53,13 @@ export function Categories() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: (index % 10) * 0.05 }}
-              className="group cursor-pointer p-4 rounded-xl bg-card border border-white/5 hover:border-primary/50 hover:bg-primary/5 transition-all duration-300"
+              className="group cursor-pointer p-4 rounded-xl bg-card border border-border-subtle hover:border-primary/50 hover:bg-primary/5 transition-all duration-300"
             >
               <div className="flex flex-col items-center text-center gap-3">
-                <div className="text-zinc-400 group-hover:text-primary transition-colors">
+                <div className="text-foreground-muted group-hover:text-primary transition-colors">
                   {category.icon}
                 </div>
-                <span className="text-sm font-medium text-zinc-300 group-hover:text-white transition-colors">
+                <span className="text-sm font-medium text-foreground-muted group-hover:text-foreground transition-colors">
                   {category.name}
                 </span>
               </div>

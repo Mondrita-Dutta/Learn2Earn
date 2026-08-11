@@ -24,11 +24,11 @@ export function Testimonials() {
   ]
 
   return (
-    <section className="py-24 bg-surface border-y border-white/5 relative">
+    <section className="py-24 bg-surface border-y border-border-subtle relative">
       <div className="container mx-auto px-4">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-white">Loved by Developers</h2>
-          <p className="text-zinc-400 text-lg">
+          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-foreground">Loved by Developers</h2>
+          <p className="text-foreground-muted text-lg">
             Join thousands of developers who are already earning while they learn.
           </p>
         </div>
@@ -41,25 +41,25 @@ export function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-card border border-white/5 p-8 rounded-3xl hover:border-primary/30 transition-colors"
+              className="bg-card border border-border-subtle p-8 rounded-3xl hover:border-primary/30 transition-colors"
             >
               <div className="flex gap-1 mb-6">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <Star key={star} className="w-5 h-5 fill-primary text-primary" />
                 ))}
               </div>
-              <p className="text-zinc-300 mb-8 leading-relaxed text-lg">
+              <p className="text-foreground-muted mb-8 leading-relaxed text-lg">
                 "{testimonial.content}"
               </p>
               <div className="flex items-center gap-4 mt-auto">
                 <img 
                   src={testimonial.avatar} 
                   alt={testimonial.name}
-                  className="w-12 h-12 rounded-full bg-white/10"
+                  className="w-12 h-12 rounded-full bg-surface-elevated"
                 />
                 <div>
-                  <div className="font-semibold text-white">{testimonial.name}</div>
-                  <div className="text-sm text-zinc-500">{testimonial.role}</div>
+                  <div className="font-semibold text-foreground">{testimonial.name}</div>
+                  <div className="text-sm text-foreground-subtle">{testimonial.role}</div>
                 </div>
               </div>
             </motion.div>

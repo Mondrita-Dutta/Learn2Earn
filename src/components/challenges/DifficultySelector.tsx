@@ -43,7 +43,7 @@ export function DifficultySelector({ selected, onSelect }: DifficultySelectorPro
 
   return (
     <div className="space-y-3">
-      <h4 className="text-sm font-semibold text-white">Select Difficulty</h4>
+      <h4 className="text-sm font-semibold text-foreground">Select Difficulty</h4>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {options.map((opt) => {
           const Icon = opt.icon
@@ -56,19 +56,19 @@ export function DifficultySelector({ selected, onSelect }: DifficultySelectorPro
               className={`relative p-3 rounded-xl border text-left transition-all ${
                 isSelected 
                   ? `${opt.bg} ${opt.border} shadow-lg` 
-                  : "bg-white/5 border-white/5 hover:bg-white/10"
+                  : "bg-surface border-border-subtle hover:bg-surface-elevated"
               }`}
             >
               <div className="flex items-center justify-between mb-2">
                 <Icon className={`w-4 h-4 ${opt.color}`} />
-                <span className="text-xs font-bold text-white bg-white/10 px-1.5 py-0.5 rounded-md">
+                <span className="text-xs font-bold text-foreground bg-surface-elevated px-1.5 py-0.5 rounded-md">
                   {opt.xp} XP
                 </span>
               </div>
-              <div className={`font-semibold text-sm mb-1 ${isSelected ? 'text-white' : 'text-zinc-300'}`}>
+              <div className={`font-semibold text-sm mb-1 ${isSelected ? 'text-foreground' : 'text-foreground-muted'}`}>
                 {opt.label}
               </div>
-              <div className="text-[10px] text-zinc-500 leading-tight">
+              <div className="text-[10px] text-foreground-subtle leading-tight">
                 {opt.desc}
               </div>
             </button>

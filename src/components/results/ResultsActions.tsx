@@ -29,9 +29,9 @@ export function ResultsActions({ onRetry, onExit }: ResultsActionsProps) {
         onClick={() => {
           onExit() // Cleans up first, then navigates
         }}
-        className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-white/5 border border-white/10 text-white font-medium hover:bg-white/10 transition-colors lg:col-span-1"
+        className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-surface border border-border-strong text-foreground font-medium hover:bg-surface-elevated transition-colors lg:col-span-1"
       >
-        <Plus className="w-5 h-5 text-zinc-400" />
+        <Plus className="w-5 h-5 text-foreground-muted" />
         <span>New AI Challenge</span>
       </button>
 
@@ -39,9 +39,9 @@ export function ResultsActions({ onRetry, onExit }: ResultsActionsProps) {
         onClick={() => {
           navigate("/dashboard/leaderboard")
         }}
-        className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-white/5 border border-white/10 text-white font-medium hover:bg-white/10 transition-colors lg:col-span-1"
+        className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-surface border border-border-strong text-foreground font-medium hover:bg-surface-elevated transition-colors lg:col-span-1"
       >
-        <Trophy className="w-5 h-5 text-zinc-400" />
+        <Trophy className="w-5 h-5 text-foreground-muted" />
         <span>Leaderboard</span>
       </button>
 
@@ -49,17 +49,17 @@ export function ResultsActions({ onRetry, onExit }: ResultsActionsProps) {
         onClick={() => {
           navigate("/dashboard/badges")
         }}
-        className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-white/5 border border-white/10 text-white font-medium hover:bg-white/10 transition-colors lg:col-span-1"
+        className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-surface border border-border-strong text-foreground font-medium hover:bg-surface-elevated transition-colors lg:col-span-1"
       >
-        <Medal className="w-5 h-5 text-zinc-400" />
+        <Medal className="w-5 h-5 text-foreground-muted" />
         <span>View Badges</span>
       </button>
 
       <button 
         onClick={onExit}
-        className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-white/5 border border-white/10 text-white font-medium hover:bg-white/10 transition-colors lg:col-span-1 sm:col-span-2 lg:col-span-1"
+        className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-surface border border-border-strong text-foreground font-medium hover:bg-surface-elevated transition-colors lg:col-span-1 sm:col-span-2 lg:col-span-1"
       >
-        <ArrowLeft className="w-5 h-5 text-zinc-400" />
+        <ArrowLeft className="w-5 h-5 text-foreground-muted" />
         <span>Back to Dashboard</span>
       </button>
     </motion.div>

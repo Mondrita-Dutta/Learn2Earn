@@ -53,8 +53,8 @@ export function GeneratingScreen({ onComplete }: GeneratingScreenProps) {
           </div>
         </div>
 
-        <h2 className="text-2xl font-bold text-white mb-2 text-center">Generating Your AI Challenge...</h2>
-        <p className="text-zinc-400 text-center text-sm mb-12">
+        <h2 className="text-2xl font-bold text-foreground mb-2 text-center">Generating Your AI Challenge...</h2>
+        <p className="text-foreground-muted text-center text-sm mb-12">
           Our AI is creating a unique challenge tailored to your selected topic and difficulty.
         </p>
 
@@ -81,7 +81,7 @@ export function GeneratingScreen({ onComplete }: GeneratingScreenProps) {
                 ) : (
                   <Circle className="w-5 h-5 text-zinc-600" />
                 )}
-                <span className={`text-sm font-medium ${isCompleted ? 'text-white' : 'text-zinc-500'}`}>
+                <span className={`text-sm font-medium ${isCompleted ? 'text-foreground' : 'text-foreground-subtle'}`}>
                   {step}
                 </span>
                 {isCurrent && (
@@ -98,7 +98,7 @@ export function GeneratingScreen({ onComplete }: GeneratingScreenProps) {
         </div>
 
         {/* Progress Bar */}
-        <div className="w-full h-1 bg-white/5 rounded-full mt-10 overflow-hidden">
+        <div className="w-full h-1 bg-surface rounded-full mt-10 overflow-hidden">
           <motion.div 
             className="h-full bg-primary"
             initial={{ width: "0%" }}

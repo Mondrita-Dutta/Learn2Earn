@@ -29,8 +29,8 @@ export function HowItWorks() {
     <section id="how-it-works" className="py-24 relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-white">How It Works</h2>
-          <p className="text-zinc-400 text-lg">
+          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-foreground">How It Works</h2>
+          <p className="text-foreground-muted text-lg">
             Your journey from learning to earning in four simple steps.
           </p>
         </div>
@@ -50,12 +50,12 @@ export function HowItWorks() {
                 <div className="hidden md:block absolute top-12 left-[60%] w-full h-[2px] bg-gradient-to-r from-white/10 to-transparent" />
               )}
               
-              <div className="glass-card p-8 rounded-2xl h-full border border-white/5 group-hover:border-primary/30 transition-colors relative z-10">
-                <div className="bg-white/5 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <div className="glass-card p-8 rounded-2xl h-full border border-border-subtle group-hover:border-primary/30 transition-colors relative z-10">
+                <div className="bg-surface w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                   {step.icon}
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-3">{step.title}</h3>
-                <p className="text-zinc-400 leading-relaxed">
+                <h3 className="text-xl font-semibold text-foreground mb-3">{step.title}</h3>
+                <p className="text-foreground-muted leading-relaxed">
                   {step.description}
                 </p>
               </div>

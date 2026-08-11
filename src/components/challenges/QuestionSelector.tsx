@@ -17,7 +17,7 @@ export function QuestionSelector({ selected, onSelect }: QuestionSelectorProps) 
 
   return (
     <div className="space-y-3">
-      <h4 className="text-sm font-semibold text-white">Question Count</h4>
+      <h4 className="text-sm font-semibold text-foreground">Question Count</h4>
       <div className="grid grid-cols-2 gap-3">
         {options.map((opt) => {
           const isSelected = selected === opt.count
@@ -28,16 +28,16 @@ export function QuestionSelector({ selected, onSelect }: QuestionSelectorProps) 
               className={`relative p-3 rounded-xl border text-left transition-all ${
                 isSelected 
                   ? "bg-primary/10 border-primary/50 shadow-[0_0_15px_rgba(109,93,246,0.2)]" 
-                  : "bg-white/5 border-white/5 hover:bg-white/10 hover:border-white/20"
+                  : "bg-surface border-border-subtle hover:bg-surface-elevated hover:border-border-strong"
               }`}
             >
-              <div className={`text-lg font-bold mb-2 ${isSelected ? 'text-white' : 'text-zinc-300'}`}>
-                {opt.count} <span className="text-sm font-medium text-zinc-500">Qs</span>
+              <div className={`text-lg font-bold mb-2 ${isSelected ? 'text-foreground' : 'text-foreground-muted'}`}>
+                {opt.count} <span className="text-sm font-medium text-foreground-subtle">Qs</span>
               </div>
               
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <div className="flex items-center gap-1 text-zinc-400">
+                  <div className="flex items-center gap-1 text-foreground-muted">
                     <Clock className="w-3 h-3" />
                     <span>{opt.time}</span>
                   </div>
@@ -46,8 +46,8 @@ export function QuestionSelector({ selected, onSelect }: QuestionSelectorProps) 
                   </div>
                 </div>
                 
-                <div className="flex items-center justify-between text-xs border-t border-white/5 pt-1.5">
-                  <span className="text-zinc-500">Potential:</span>
+                <div className="flex items-center justify-between text-xs border-t border-border-subtle pt-1.5">
+                  <span className="text-foreground-subtle">Potential:</span>
                   <div className="flex items-center gap-1 text-primary">
                     <Sparkles className="w-3 h-3" />
                     <span className="font-semibold">{opt.xp} XP</span>

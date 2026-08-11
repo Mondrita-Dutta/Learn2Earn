@@ -1,4 +1,3 @@
-import { motion } from "framer-motion"
 import { Trophy, Target, Coins, Swords } from "lucide-react"
 import type { LeaderboardMetric } from "@/lib/mock-leaderboard"
 
@@ -29,11 +28,11 @@ export function RankingMetricSelector({ selected, onChange }: RankingMetricSelec
               flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all
               ${isActive 
                 ? "bg-primary/20 text-primary border-primary/30" 
-                : "bg-white/5 text-zinc-400 border-white/5 hover:bg-white/10 hover:text-zinc-200"}
+                : "bg-surface text-foreground-muted border-border-subtle hover:bg-surface-elevated hover:text-foreground"}
               border
             `}
           >
-            <Icon className={`w-4 h-4 ${isActive ? "text-primary" : "text-zinc-400"}`} />
+            <Icon className={`w-4 h-4 ${isActive ? "text-primary" : "text-foreground-muted"}`} />
             {metric.label}
           </button>
         )

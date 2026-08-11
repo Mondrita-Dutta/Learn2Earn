@@ -27,8 +27,8 @@ export function ResultsLayout({ result, onRetry, onExit }: ResultsLayoutProps) {
         transition={{ duration: 0.5 }}
         className="text-center mb-10"
       >
-        <h1 className="text-4xl font-bold text-white tracking-tight mb-2">Challenge Complete</h1>
-        <p className="text-zinc-400">Here's how you performed.</p>
+        <h1 className="text-4xl font-bold text-foreground tracking-tight mb-2">Challenge Complete</h1>
+        <p className="text-foreground-muted">Here's how you performed.</p>
       </motion.div>
 
       <div className="flex flex-col gap-6">

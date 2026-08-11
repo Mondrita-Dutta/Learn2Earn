@@ -35,8 +35,8 @@ export function ChallengesPage() {
       
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white tracking-tight mb-2">AI Topic Challenges</h1>
-        <p className="text-zinc-400 max-w-2xl">
+        <h1 className="text-3xl font-bold text-foreground tracking-tight mb-2">AI Topic Challenges</h1>
+        <p className="text-foreground-muted max-w-2xl">
           Challenge yourself with AI-generated quizzes across technical domains. Improve your skills, climb the leaderboard and earn XLM rewards.
         </p>
       </div>
@@ -44,18 +44,18 @@ export function ChallengesPage() {
       {/* Search & Filters */}
       <div className="flex flex-col gap-4 mb-8">
         <div className="relative max-w-2xl">
-          <Search className="w-5 h-5 text-zinc-500 absolute left-4 top-1/2 -translate-y-1/2" />
+          <Search className="w-5 h-5 text-foreground-subtle absolute left-4 top-1/2 -translate-y-1/2" />
           <input 
             type="text" 
             placeholder="Search topics..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-card border border-white/5 rounded-2xl pl-12 pr-12 py-3.5 text-white placeholder:text-zinc-500 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all shadow-lg"
+            className="w-full bg-card border border-border-subtle rounded-2xl pl-12 pr-12 py-3.5 text-foreground placeholder:text-foreground-subtle focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all shadow-lg"
           />
           {searchQuery.length > 0 && (
             <button 
               onClick={() => setSearchQuery("")}
-              className="absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-zinc-300 transition-colors"
+              className="absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center rounded-full bg-surface-elevated hover:bg-surface-elevated text-foreground-muted transition-colors"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -70,7 +70,7 @@ export function ChallengesPage() {
                 key={filter}
                 onClick={() => setActiveFilter(filter)}
                 className={`relative px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
-                  isActive ? "text-white" : "text-zinc-400 hover:text-zinc-200 bg-white/5 hover:bg-white/10"
+                  isActive ? "text-foreground" : "text-foreground-muted hover:text-foreground bg-surface hover:bg-surface-elevated"
                 }`}
               >
                 {isActive && (
@@ -100,7 +100,7 @@ export function ChallengesPage() {
         ))}
         
         {filteredTopics.length === 0 && (
-          <div className="col-span-full py-12 flex flex-col items-center justify-center text-zinc-500">
+          <div className="col-span-full py-12 flex flex-col items-center justify-center text-foreground-subtle">
             <Search className="w-12 h-12 mb-4 opacity-20" />
             <p>No topics found matching your criteria.</p>
           </div>

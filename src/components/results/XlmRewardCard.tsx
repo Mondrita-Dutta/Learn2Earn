@@ -12,7 +12,7 @@ export function XlmRewardCard({ reward }: XlmRewardCardProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.2 }}
-      className="bg-card border border-white/5 rounded-3xl p-6 relative overflow-hidden flex flex-col h-full"
+      className="bg-card border border-border-subtle rounded-3xl p-6 relative overflow-hidden flex flex-col h-full"
     >
       <div className="absolute top-0 left-0 w-32 h-32 bg-success/5 blur-[50px] rounded-full pointer-events-none" />
       
@@ -21,8 +21,8 @@ export function XlmRewardCard({ reward }: XlmRewardCardProps) {
           <Coins className="w-5 h-5 text-success" />
         </div>
         <div>
-          <h3 className="text-white font-bold tracking-tight">Challenge Reward</h3>
-          <span className="text-sm text-zinc-400">Based on accuracy</span>
+          <h3 className="text-foreground font-bold tracking-tight">Challenge Reward</h3>
+          <span className="text-sm text-foreground-muted">Based on accuracy</span>
         </div>
       </div>
 
@@ -39,21 +39,21 @@ export function XlmRewardCard({ reward }: XlmRewardCardProps) {
       </div>
 
       <div className="space-y-3 relative z-10 mt-auto">
-        <div className="flex justify-between items-center text-sm p-3 bg-white/5 rounded-xl border border-white/5">
-          <span className="text-zinc-400">Entry Fee</span>
-          <span className="text-white font-medium">{reward.entryFee} {reward.currency}</span>
+        <div className="flex justify-between items-center text-sm p-3 bg-surface rounded-xl border border-border-subtle">
+          <span className="text-foreground-muted">Entry Fee</span>
+          <span className="text-foreground font-medium">{reward.entryFee} {reward.currency}</span>
         </div>
-        <div className="flex justify-between items-center text-sm p-3 bg-white/5 rounded-xl border border-white/5">
+        <div className="flex justify-between items-center text-sm p-3 bg-surface rounded-xl border border-border-subtle">
           <div className="flex items-center gap-1.5">
-            <span className="text-zinc-400">Maximum Possible</span>
+            <span className="text-foreground-muted">Maximum Possible</span>
             <div className="group relative">
-              <Info className="w-3.5 h-3.5 text-zinc-500 cursor-help" />
-              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-zinc-800 text-xs text-zinc-200 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none text-center">
+              <Info className="w-3.5 h-3.5 text-foreground-subtle cursor-help" />
+              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-surface-elevated text-xs text-foreground rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none text-center">
                 Max reward is capped based on the selected difficulty.
               </div>
             </div>
           </div>
-          <span className="text-white font-medium">{reward.maxReward} {reward.currency}</span>
+          <span className="text-foreground font-medium">{reward.maxReward} {reward.currency}</span>
         </div>
         
         <div className="flex items-start gap-2 mt-4 p-3 rounded-xl bg-info/10 border border-info/20 text-info">

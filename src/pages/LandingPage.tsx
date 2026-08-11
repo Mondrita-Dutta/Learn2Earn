@@ -12,7 +12,7 @@ import { FAQ } from "@/components/sections/FAQ"
 
 export function LandingPage() {
   return (
-    <div className="min-h-screen bg-background text-zinc-200 font-sans selection:bg-primary/30">
+    <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/30">
       <Navbar />
       
       <main>

@@ -1,44 +1,88 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #09090B;
-  --color-surface: #111113;
-  --color-card: #18181B;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
+  
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-active: var(--surface-active);
+  --color-card: var(--card);
+  
+  --color-border: var(--border-subtle);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  
   --color-primary: #6D5DF6;
   --color-secondary-accent: #A855F7;
   --color-success: #22C55E;
   --color-warning: #F59E0B;
   --color-danger: #EF4444;
-  --color-border: #27272a;
 }
 
 @layer base {
-  * {
-    border-color: var(--color-border);
+  :root {
+    /* Light Mode */
+    --background: #fafafa;
+    --foreground: #09090b;
+    --foreground-muted: #52525b;
+    --foreground-subtle: #a1a1aa;
+    
+    --surface: #f4f4f5;
+    --surface-elevated: #ffffff;
+    --surface-active: #e4e4e7;
+    --card: #ffffff;
+    
+    --border-subtle: rgba(0, 0, 0, 0.08);
+    --border-strong: rgba(0, 0, 0, 0.15);
   }
+  
+  .dark {
+    /* Dark Mode */
+    --background: #09090B;
+    --foreground: #f4f4f5;
+    --foreground-muted: #a1a1aa;
+    --foreground-subtle: #52525b;
+    
+    --surface: #111113;
+    --surface-elevated: #18181B;
+    --surface-active: #27272a;
+    --card: #18181B;
+    
+    --border-subtle: rgba(255, 255, 255, 0.05);
+    --border-strong: rgba(255, 255, 255, 0.12);
+  }
+
+  * {
+    border-color: var(--border-subtle);
+  }
+  
   body {
-    background-color: var(--color-background);
-    color: #e4e4e7;
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: "Geist", "Inter", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* Removed transition on body background to prevent slow transitions on scrollbars or layouts, specific components will animate */
   }
 }
 
 @layer utilities {
   .glass {
-    background: rgba(24, 24, 27, 0.4);
+    background: color-mix(in srgb, var(--surface) 60%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-subtle);
   }
   
   .glass-card {
-    background: rgba(17, 17, 19, 0.6);
+    background: color-mix(in srgb, var(--card) 60%, transparent);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.03);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
   }
 
   .text-gradient {

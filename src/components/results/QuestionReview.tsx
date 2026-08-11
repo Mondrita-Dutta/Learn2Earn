@@ -19,15 +19,15 @@ export function QuestionReview({ questions }: QuestionReviewProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.5 }}
-      className="bg-card border border-white/5 rounded-3xl p-6"
+      className="bg-card border border-border-subtle rounded-3xl p-6"
     >
       <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10">
-          <BookOpen className="w-5 h-5 text-zinc-300" />
+        <div className="w-10 h-10 rounded-xl bg-surface flex items-center justify-center border border-border-strong">
+          <BookOpen className="w-5 h-5 text-foreground-muted" />
         </div>
         <div>
-          <h3 className="text-white font-bold tracking-tight">Review Answers</h3>
-          <span className="text-sm text-zinc-400">Detailed question breakdown</span>
+          <h3 className="text-foreground font-bold tracking-tight">Review Answers</h3>
+          <span className="text-sm text-foreground-muted">Detailed question breakdown</span>
         </div>
       </div>
 
@@ -55,23 +55,23 @@ export function QuestionReview({ questions }: QuestionReviewProps) {
           return (
             <div 
               key={result.question.id}
-              className={`border rounded-2xl overflow-hidden transition-colors ${isExpanded ? 'border-white/10 bg-white/5' : 'border-white/5 bg-transparent'}`}
+              className={`border rounded-2xl overflow-hidden transition-colors ${isExpanded ? 'border-border-strong bg-surface' : 'border-border-subtle bg-transparent'}`}
             >
               <button 
                 onClick={() => toggleExpand(result.question.id)}
-                className="w-full flex items-center gap-4 p-4 text-left hover:bg-white/5 transition-colors"
+                className="w-full flex items-center gap-4 p-4 text-left hover:bg-surface transition-colors"
               >
                 <div className={`w-8 h-8 rounded-full flex shrink-0 items-center justify-center border ${statusColor} ${textColor} font-bold text-sm`}>
                   {index + 1}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-white truncate">
+                  <p className="text-sm font-medium text-foreground truncate">
                     {result.question.question}
                   </p>
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
                   {statusIcon}
-                  <ChevronDown className={`w-4 h-4 text-zinc-500 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-4 h-4 text-foreground-subtle transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
                 </div>
               </button>
 
@@ -81,10 +81,10 @@ export function QuestionReview({ questions }: QuestionReviewProps) {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    className="border-t border-white/5"
+                    className="border-t border-border-subtle"
                   >
                     <div className="p-4 space-y-4">
-                      <p className="text-sm text-zinc-300 leading-relaxed">
+                      <p className="text-sm text-foreground-muted leading-relaxed">
                         {result.question.question}
                       </p>
 
@@ -92,7 +92,7 @@ export function QuestionReview({ questions }: QuestionReviewProps) {
                         {/* Selected Answer */}
                         <div className={`p-3 rounded-xl border ${statusColor} flex items-start gap-3`}>
                           <div className="mt-0.5 shrink-0">
-                            <span className="text-xs font-bold uppercase tracking-wider text-zinc-500 block mb-1">Your Answer</span>
+                            <span className="text-xs font-bold uppercase tracking-wider text-foreground-subtle block mb-1">Your Answer</span>
                             <div className="flex items-center gap-2">
                               {statusIcon}
                             </div>
@@ -109,7 +109,7 @@ export function QuestionReview({ questions }: QuestionReviewProps) {
                         {(!result.isCorrect) && (
                           <div className="p-3 rounded-xl border border-success/20 bg-success/5 flex items-start gap-3">
                             <div className="mt-0.5 shrink-0">
-                              <span className="text-xs font-bold uppercase tracking-wider text-zinc-500 block mb-1">Correct Answer</span>
+                              <span className="text-xs font-bold uppercase tracking-wider text-foreground-subtle block mb-1">Correct Answer</span>
                               <CheckCircle2 className="w-5 h-5 text-success" />
                             </div>
                             <div>
@@ -123,9 +123,9 @@ export function QuestionReview({ questions }: QuestionReviewProps) {
                       </div>
 
                       {/* Explanation */}
-                      <div className="p-4 rounded-xl bg-black/20 border border-white/5">
-                        <span className="text-xs font-bold uppercase tracking-wider text-zinc-500 block mb-2">Explanation</span>
-                        <p className="text-sm text-zinc-300 leading-relaxed">
+                      <div className="p-4 rounded-xl bg-surface border border-border-subtle">
+                        <span className="text-xs font-bold uppercase tracking-wider text-foreground-subtle block mb-2">Explanation</span>
+                        <p className="text-sm text-foreground-muted leading-relaxed">
                           {result.question.explanation || "No explanation provided for this question."}
                         </p>
                       </div>

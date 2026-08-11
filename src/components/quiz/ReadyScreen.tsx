@@ -22,24 +22,24 @@ export function ReadyScreen({ topic, difficulty, questionCount, fee, reward, onS
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative z-10 flex flex-col items-center max-w-md w-full bg-card border border-white/10 p-8 rounded-3xl shadow-2xl"
+        className="relative z-10 flex flex-col items-center max-w-md w-full bg-card border border-border-strong p-8 rounded-3xl shadow-2xl"
       >
         <div className="w-16 h-16 bg-success/20 rounded-full flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(34,197,94,0.3)]">
           <ShieldCheck className="w-8 h-8 text-success" />
         </div>
 
-        <h2 className="text-2xl font-bold text-white mb-2 text-center">Challenge Ready!</h2>
-        <p className="text-zinc-400 text-center text-sm mb-8">
+        <h2 className="text-2xl font-bold text-foreground mb-2 text-center">Challenge Ready!</h2>
+        <p className="text-foreground-muted text-center text-sm mb-8">
           Your personalized AI challenge has been generated successfully.
         </p>
 
         <div className="w-full space-y-3 mb-8">
-          <div className="flex items-center justify-between p-4 bg-white/5 border border-white/5 rounded-2xl">
-            <span className="text-sm text-zinc-400">Topic</span>
-            <span className="text-sm font-semibold text-white">{topic.name}</span>
+          <div className="flex items-center justify-between p-4 bg-surface border border-border-subtle rounded-2xl">
+            <span className="text-sm text-foreground-muted">Topic</span>
+            <span className="text-sm font-semibold text-foreground">{topic.name}</span>
           </div>
-          <div className="flex items-center justify-between p-4 bg-white/5 border border-white/5 rounded-2xl">
-            <span className="text-sm text-zinc-400">Difficulty</span>
+          <div className="flex items-center justify-between p-4 bg-surface border border-border-subtle rounded-2xl">
+            <span className="text-sm text-foreground-muted">Difficulty</span>
             <span className={`text-sm font-semibold ${
               difficulty === 'Easy' ? 'text-success' :
               difficulty === 'Medium' ? 'text-warning' : 'text-danger'
@@ -47,15 +47,15 @@ export function ReadyScreen({ topic, difficulty, questionCount, fee, reward, onS
           </div>
           
           <div className="grid grid-cols-2 gap-3">
-            <div className="p-4 bg-white/5 border border-white/5 rounded-2xl text-center">
-              <Clock className="w-4 h-4 text-zinc-400 mx-auto mb-1" />
-              <div className="text-lg font-bold text-white">{questionCount}</div>
-              <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Questions</div>
+            <div className="p-4 bg-surface border border-border-subtle rounded-2xl text-center">
+              <Clock className="w-4 h-4 text-foreground-muted mx-auto mb-1" />
+              <div className="text-lg font-bold text-foreground">{questionCount}</div>
+              <div className="text-[10px] text-foreground-subtle uppercase tracking-wider">Questions</div>
             </div>
-            <div className="p-4 bg-white/5 border border-white/5 rounded-2xl text-center">
+            <div className="p-4 bg-surface border border-border-subtle rounded-2xl text-center">
               <Coins className="w-4 h-4 text-warning mx-auto mb-1" />
-              <div className="text-lg font-bold text-white">{fee} XLM</div>
-              <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Entry Fee</div>
+              <div className="text-lg font-bold text-foreground">{fee} XLM</div>
+              <div className="text-[10px] text-foreground-subtle uppercase tracking-wider">Entry Fee</div>
             </div>
           </div>
 
@@ -76,7 +76,7 @@ export function ReadyScreen({ topic, difficulty, questionCount, fee, reward, onS
               sessionStorage.removeItem('quizQuestions')
               navigate('/dashboard/challenges')
             }}
-            className="flex-1 py-4 rounded-xl font-semibold text-white bg-white/5 hover:bg-white/10 transition-colors border border-white/10 flex items-center justify-center gap-2"
+            className="flex-1 py-4 rounded-xl font-semibold text-foreground bg-surface hover:bg-surface-elevated transition-colors border border-border-strong flex items-center justify-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
             Go Back

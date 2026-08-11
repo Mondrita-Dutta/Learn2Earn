@@ -58,8 +58,8 @@ export function Features() {
     <section id="features" className="py-24 bg-surface relative">
       <div className="container mx-auto px-4">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-white">Premium Features</h2>
-          <p className="text-zinc-400 text-lg">
+          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-foreground">Premium Features</h2>
+          <p className="text-foreground-muted text-lg">
             Everything you need to accelerate your learning and start earning.
           </p>
         </div>
@@ -72,13 +72,13 @@ export function Features() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
-              className="bg-card border border-white/5 p-6 rounded-2xl hover:bg-white/5 transition-colors group cursor-default"
+              className="bg-card border border-border-subtle p-6 rounded-2xl hover:bg-surface transition-colors group cursor-default"
             >
-              <div className="bg-background w-12 h-12 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-lg border border-white/5">
+              <div className="bg-background w-12 h-12 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-lg border border-border-subtle">
                 {feature.icon}
               </div>
-              <h3 className="text-lg font-semibold text-white mb-2">{feature.title}</h3>
-              <p className="text-sm text-zinc-400 leading-relaxed">
+              <h3 className="text-lg font-semibold text-foreground mb-2">{feature.title}</h3>
+              <p className="text-sm text-foreground-muted leading-relaxed">
                 {feature.description}
               </p>
             </motion.div>

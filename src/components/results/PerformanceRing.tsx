@@ -31,7 +31,7 @@ export function PerformanceRing({
           fill="transparent"
           stroke="currentColor"
           strokeWidth={strokeWidth}
-          className="text-white/5"
+          className="text-foreground/5"
         />
         {/* Progress Ring */}
         <motion.circle
@@ -51,7 +51,7 @@ export function PerformanceRing({
       
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <motion.span 
-          className="text-4xl font-bold text-white tracking-tight"
+          className="text-4xl font-bold text-foreground tracking-tight"
           initial={{ opacity: 0, scale: 0.5 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.8 }}
@@ -59,7 +59,7 @@ export function PerformanceRing({
           {accuracy}%
         </motion.span>
         <motion.span 
-          className="text-xs text-zinc-400 font-medium uppercase tracking-wider mt-1"
+          className="text-xs text-foreground-muted font-medium uppercase tracking-wider mt-1"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 1 }}

@@ -31,19 +31,19 @@ export function SearchAndFilter({
       {/* Search Input */}
       <div className="relative">
         <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-          <Search className="h-5 w-5 text-zinc-500" />
+          <Search className="h-5 w-5 text-foreground-subtle" />
         </div>
         <input
           type="text"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search learners..."
-          className="w-full bg-black/20 border border-white/10 rounded-2xl py-3.5 pl-11 pr-12 text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
+          className="w-full bg-surface border border-border-strong rounded-2xl py-3.5 pl-11 pr-12 text-foreground placeholder:text-foreground-subtle focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
         />
         {searchQuery && (
           <button 
             onClick={() => onSearchChange("")}
-            className="absolute inset-y-0 right-0 pr-4 flex items-center text-zinc-500 hover:text-zinc-300"
+            className="absolute inset-y-0 right-0 pr-4 flex items-center text-foreground-subtle hover:text-foreground-muted"
           >
             <X className="h-5 w-5" />
           </button>
@@ -60,7 +60,7 @@ export function SearchAndFilter({
               whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border transition-colors
               ${selectedTopic === topic 
                 ? "bg-white text-black border-white" 
-                : "bg-white/5 text-zinc-400 border-white/10 hover:bg-white/10 hover:text-white"}
+                : "bg-surface text-foreground-muted border-border-strong hover:bg-surface-elevated hover:text-foreground"}
             `}
           >
             {topic}

@@ -30,33 +30,33 @@ export function SubmitModal({ isOpen, onClose, onSubmit, answeredCount, totalCou
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="bg-card border border-white/10 rounded-3xl p-6 sm:p-8 w-full max-w-lg relative z-10 shadow-2xl"
+            className="bg-card border border-border-strong rounded-3xl p-6 sm:p-8 w-full max-w-lg relative z-10 shadow-2xl"
           >
             <div className="absolute top-0 right-0 w-64 h-64 bg-success/10 blur-[80px] rounded-full pointer-events-none" />
 
             <button 
               onClick={onClose}
-              className="absolute top-6 right-6 w-8 h-8 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
+              className="absolute top-6 right-6 w-8 h-8 flex items-center justify-center rounded-full bg-surface hover:bg-surface-elevated text-foreground-muted hover:text-foreground transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
 
-            <h2 className="text-xl font-bold text-white mb-2">Submit Challenge?</h2>
-            <p className="text-zinc-400 text-sm mb-8">
+            <h2 className="text-xl font-bold text-foreground mb-2">Submit Challenge?</h2>
+            <p className="text-foreground-muted text-sm mb-8">
               Are you sure you want to submit your answers? You cannot change them once submitted.
             </p>
 
             <div className="grid grid-cols-2 gap-4 mb-8">
-              <div className="p-4 bg-white/5 border border-white/5 rounded-2xl">
-                <div className="text-xs text-zinc-500 mb-1">Answered</div>
-                <div className="text-xl font-bold text-white">{answeredCount}</div>
+              <div className="p-4 bg-surface border border-border-subtle rounded-2xl">
+                <div className="text-xs text-foreground-subtle mb-1">Answered</div>
+                <div className="text-xl font-bold text-foreground">{answeredCount}</div>
               </div>
-              <div className="p-4 bg-white/5 border border-white/5 rounded-2xl">
-                <div className="text-xs text-zinc-500 mb-1">Skipped</div>
+              <div className="p-4 bg-surface border border-border-subtle rounded-2xl">
+                <div className="text-xs text-foreground-subtle mb-1">Skipped</div>
                 <div className="text-xl font-bold text-warning">{skippedCount}</div>
               </div>
-              <div className="p-4 bg-white/5 border border-white/5 rounded-2xl">
-                <div className="text-xs text-zinc-500 mb-1">Est. Accuracy</div>
+              <div className="p-4 bg-surface border border-border-subtle rounded-2xl">
+                <div className="text-xs text-foreground-subtle mb-1">Est. Accuracy</div>
                 <div className="text-xl font-bold text-primary">{estimatedAccuracy}</div>
               </div>
               <div className="p-4 bg-success/10 border border-success/20 rounded-2xl">
@@ -68,7 +68,7 @@ export function SubmitModal({ isOpen, onClose, onSubmit, answeredCount, totalCou
             <div className="flex gap-4">
               <button 
                 onClick={onClose}
-                className="flex-1 py-4 rounded-xl font-semibold text-white bg-white/5 hover:bg-white/10 transition-colors border border-white/10"
+                className="flex-1 py-4 rounded-xl font-semibold text-foreground bg-surface hover:bg-surface-elevated transition-colors border border-border-strong"
               >
                 Cancel
               </button>
@@ -77,7 +77,7 @@ export function SubmitModal({ isOpen, onClose, onSubmit, answeredCount, totalCou
                   onClose()
                   onSubmit()
                 }}
-                className="flex-[2] py-4 rounded-xl font-semibold text-white bg-success hover:bg-success/90 transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(34,197,94,0.3)]"
+                className="flex-[2] py-4 rounded-xl font-semibold text-foreground bg-success hover:bg-success/90 transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(34,197,94,0.3)]"
               >
                 Submit Challenge
                 <CheckCircle2 className="w-5 h-5" />

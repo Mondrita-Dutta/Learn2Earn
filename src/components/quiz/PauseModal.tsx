@@ -26,14 +26,14 @@ export function PauseModal({ isOpen, onClose }: PauseModalProps) {
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="bg-card border border-white/10 rounded-3xl p-8 w-full max-w-sm relative z-10 shadow-2xl flex flex-col items-center text-center"
+            className="bg-card border border-border-strong rounded-3xl p-8 w-full max-w-sm relative z-10 shadow-2xl flex flex-col items-center text-center"
           >
-            <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mb-6">
-              <PauseCircle className="w-8 h-8 text-zinc-400" />
+            <div className="w-16 h-16 bg-surface rounded-full flex items-center justify-center mb-6">
+              <PauseCircle className="w-8 h-8 text-foreground-muted" />
             </div>
 
-            <h2 className="text-xl font-bold text-white mb-2">Challenge Paused</h2>
-            <p className="text-zinc-400 text-sm mb-8">
+            <h2 className="text-xl font-bold text-foreground mb-2">Challenge Paused</h2>
+            <p className="text-foreground-muted text-sm mb-8">
               Your timer is paused. Take a breath, you can resume when you're ready.
             </p>
 

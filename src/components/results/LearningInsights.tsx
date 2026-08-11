@@ -22,7 +22,7 @@ export function LearningInsights({ insights }: LearningInsightsProps) {
       case "strength": return "bg-success/10 border-success/20 text-success"
       case "improvement": return "bg-danger/10 border-danger/20 text-danger"
       case "recommendation": return "bg-info/10 border-info/20 text-info"
-      default: return "bg-white/5 border-white/10 text-white"
+      default: return "bg-surface border-border-strong text-foreground"
     }
   }
 
@@ -40,7 +40,7 @@ export function LearningInsights({ insights }: LearningInsightsProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.4 }}
-      className="bg-card border border-white/5 rounded-3xl p-6 relative overflow-hidden"
+      className="bg-card border border-border-subtle rounded-3xl p-6 relative overflow-hidden"
     >
       <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-[50px] rounded-full pointer-events-none" />
       
@@ -50,8 +50,8 @@ export function LearningInsights({ insights }: LearningInsightsProps) {
             <Sparkles className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <h3 className="text-white font-bold tracking-tight">AI Insights</h3>
-            <span className="text-sm text-zinc-400">Personalized feedback</span>
+            <h3 className="text-foreground font-bold tracking-tight">AI Insights</h3>
+            <span className="text-sm text-foreground-muted">Personalized feedback</span>
           </div>
         </div>
         <div className="px-2 py-1 rounded border border-primary/20 bg-primary/10">

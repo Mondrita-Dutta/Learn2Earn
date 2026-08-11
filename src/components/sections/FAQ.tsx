@@ -32,8 +32,8 @@ export function FAQ() {
     <section id="faq" className="py-24 relative">
       <div className="container mx-auto px-4 max-w-3xl">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-white">Frequently Asked Questions</h2>
-          <p className="text-zinc-400 text-lg">
+          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-foreground">Frequently Asked Questions</h2>
+          <p className="text-foreground-muted text-lg">
             Got questions? We've got answers.
           </p>
         </div>
@@ -42,15 +42,15 @@ export function FAQ() {
           {faqs.map((faq, index) => (
             <div 
               key={index}
-              className="bg-card border border-white/5 rounded-2xl overflow-hidden transition-colors hover:border-white/10"
+              className="bg-card border border-border-subtle rounded-2xl overflow-hidden transition-colors hover:border-border-strong"
             >
               <button
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
                 className="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none"
               >
-                <span className="font-semibold text-white text-lg">{faq.question}</span>
+                <span className="font-semibold text-foreground text-lg">{faq.question}</span>
                 <ChevronDown 
-                  className={`w-5 h-5 text-zinc-500 transition-transform duration-300 ${
+                  className={`w-5 h-5 text-foreground-subtle transition-transform duration-300 ${
                     openIndex === index ? "rotate-180" : ""
                   }`} 
                 />
@@ -63,7 +63,7 @@ export function FAQ() {
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.3 }}
                   >
-                    <div className="px-6 pb-5 text-zinc-400 leading-relaxed">
+                    <div className="px-6 pb-5 text-foreground-muted leading-relaxed">
                       {faq.answer}
                     </div>
                   </motion.div>

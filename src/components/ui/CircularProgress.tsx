@@ -29,7 +29,7 @@ export function CircularProgress({
           fill="transparent"
           stroke="currentColor"
           strokeWidth={strokeWidth}
-          className="text-white/5"
+          className="text-foreground/5"
         />
         {/* Progress indicator */}
         <motion.circle
@@ -54,10 +54,10 @@ export function CircularProgress({
       </svg>
       {/* Center text */}
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="text-2xl font-bold text-white tracking-tight">
+        <span className="text-2xl font-bold text-foreground tracking-tight">
           Level 7
         </span>
-        <span className="text-xs text-zinc-400 font-medium mt-1">
+        <span className="text-xs text-foreground-muted font-medium mt-1">
           {Math.round(percent * 100)}% to next
         </span>
       </div>

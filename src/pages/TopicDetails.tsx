@@ -20,10 +20,10 @@ export function TopicDetails() {
   if (!topic) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center text-center">
-        <h2 className="text-2xl font-bold text-white mb-2">Topic Not Found</h2>
+        <h2 className="text-2xl font-bold text-foreground mb-2">Topic Not Found</h2>
         <button 
           onClick={() => navigate('/dashboard/challenges')}
-          className="mt-4 px-6 py-2 bg-white/5 rounded-xl text-zinc-300 hover:text-white transition-colors"
+          className="mt-4 px-6 py-2 bg-surface rounded-xl text-foreground-muted hover:text-foreground transition-colors"
         >
           Go Back
         </button>
@@ -47,13 +47,13 @@ export function TopicDetails() {
       
       <button 
         onClick={() => navigate('/dashboard/challenges')}
-        className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors mb-6 self-start"
+        className="flex items-center gap-2 text-foreground-muted hover:text-foreground transition-colors mb-6 self-start"
       >
         <ArrowLeft className="w-4 h-4" />
         Back to Challenges
       </button>
 
-      <div className="bg-card border border-white/5 rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+      <div className="bg-card border border-border-subtle rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 blur-[100px] rounded-full pointer-events-none" />
         
         {/* Header */}
@@ -62,8 +62,8 @@ export function TopicDetails() {
             <Icon className="w-8 h-8" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold text-white tracking-tight mb-2">{topic.name}</h1>
-            <p className="text-zinc-400 max-w-2xl">{topic.description}</p>
+            <h1 className="text-3xl font-bold text-foreground tracking-tight mb-2">{topic.name}</h1>
+            <p className="text-foreground-muted max-w-2xl">{topic.description}</p>
           </div>
         </div>
 
@@ -72,9 +72,9 @@ export function TopicDetails() {
           {/* Left Column: Configuration */}
           <div className="space-y-8">
             <section className="space-y-6">
-              <div className="flex items-center gap-2 text-primary border-b border-white/5 pb-2">
+              <div className="flex items-center gap-2 text-primary border-b border-border-subtle pb-2">
                 <Target className="w-5 h-5" />
-                <h3 className="font-semibold text-white text-lg">Configure Challenge</h3>
+                <h3 className="font-semibold text-foreground text-lg">Configure Challenge</h3>
               </div>
               
               <DifficultySelector selected={difficulty} onSelect={setDifficulty} />

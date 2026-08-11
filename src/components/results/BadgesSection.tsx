@@ -32,7 +32,7 @@ export function BadgesSection({ badges }: BadgesSectionProps) {
     >
       {/* Newly Unlocked */}
       {unlockedBadges.length > 0 && (
-        <div className="bg-card border border-white/5 rounded-3xl p-6 relative overflow-hidden">
+        <div className="bg-card border border-border-subtle rounded-3xl p-6 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-warning/5 blur-[50px] rounded-full pointer-events-none" />
           
           <div className="flex items-center gap-3 mb-6 relative z-10">
@@ -40,8 +40,8 @@ export function BadgesSection({ badges }: BadgesSectionProps) {
               <Medal className="w-5 h-5 text-warning" />
             </div>
             <div>
-              <h3 className="text-white font-bold tracking-tight">Badges Unlocked</h3>
-              <span className="text-sm text-zinc-400">Amazing achievement!</span>
+              <h3 className="text-foreground font-bold tracking-tight">Badges Unlocked</h3>
+              <span className="text-sm text-foreground-muted">Amazing achievement!</span>
             </div>
           </div>
 
@@ -60,7 +60,7 @@ export function BadgesSection({ badges }: BadgesSectionProps) {
                 </div>
                 <div>
                   <h4 className="text-warning font-bold mb-1">{badge.name}</h4>
-                  <p className="text-xs text-zinc-300 leading-relaxed">{badge.description}</p>
+                  <p className="text-xs text-foreground-muted leading-relaxed">{badge.description}</p>
                 </div>
               </motion.div>
             ))}
@@ -70,27 +70,27 @@ export function BadgesSection({ badges }: BadgesSectionProps) {
 
       {/* Badge Progress */}
       {progressBadges.length > 0 && (
-        <div className="bg-card border border-white/5 rounded-3xl p-6">
+        <div className="bg-card border border-border-subtle rounded-3xl p-6">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10">
-              <Target className="w-5 h-5 text-zinc-300" />
+            <div className="w-10 h-10 rounded-xl bg-surface flex items-center justify-center border border-border-strong">
+              <Target className="w-5 h-5 text-foreground-muted" />
             </div>
             <div>
-              <h3 className="text-white font-bold tracking-tight">Badge Progress</h3>
-              <span className="text-sm text-zinc-400">Keep going to unlock these</span>
+              <h3 className="text-foreground font-bold tracking-tight">Badge Progress</h3>
+              <span className="text-sm text-foreground-muted">Keep going to unlock these</span>
             </div>
           </div>
 
           <div className="space-y-4">
             {progressBadges.map((badge) => (
-              <div key={badge.id} className="bg-white/5 border border-white/5 rounded-2xl p-4">
+              <div key={badge.id} className="bg-surface border border-border-subtle rounded-2xl p-4">
                 <div className="flex items-start gap-4 mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center shrink-0 grayscale opacity-50">
+                  <div className="w-10 h-10 rounded-xl bg-surface flex items-center justify-center shrink-0 grayscale opacity-50">
                     {getIcon(badge.icon)}
                   </div>
                   <div>
-                    <h4 className="text-white font-medium mb-1">{badge.name}</h4>
-                    <p className="text-xs text-zinc-400">{badge.description}</p>
+                    <h4 className="text-foreground font-medium mb-1">{badge.name}</h4>
+                    <p className="text-xs text-foreground-muted">{badge.description}</p>
                   </div>
                 </div>
                 
@@ -98,9 +98,9 @@ export function BadgesSection({ badges }: BadgesSectionProps) {
                   <div className="pl-14">
                     <div className="flex justify-between items-center text-xs mb-1">
                       <span className="text-primary font-medium">{badge.progressText}</span>
-                      <span className="text-zinc-500">{badge.progress}%</span>
+                      <span className="text-foreground-subtle">{badge.progress}%</span>
                     </div>
-                    <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                    <div className="w-full h-1.5 bg-surface rounded-full overflow-hidden">
                       <motion.div 
                         className="h-full bg-primary"
                         initial={{ width: 0 }}

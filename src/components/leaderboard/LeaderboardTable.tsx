@@ -43,9 +43,9 @@ export function LeaderboardTable({ users, metric }: LeaderboardTableProps) {
 
   // Desktop Table View
   const DesktopView = () => (
-    <div className="hidden md:block w-full overflow-hidden rounded-2xl border border-white/5 bg-card">
+    <div className="hidden md:block w-full overflow-hidden rounded-2xl border border-border-subtle bg-card">
       <table className="w-full text-left text-sm">
-        <thead className="bg-white/5 text-zinc-400">
+        <thead className="bg-surface text-foreground-muted">
           <tr>
             <th className="px-6 py-4 font-medium w-24">Rank</th>
             <th className="px-6 py-4 font-medium">User</th>
@@ -66,29 +66,29 @@ export function LeaderboardTable({ users, metric }: LeaderboardTableProps) {
             >
               <td className="px-6 py-4">
                 <div className="flex items-center gap-3">
-                  <span className="text-zinc-500 font-medium w-6 text-right">#{user.rank}</span>
+                  <span className="text-foreground-subtle font-medium w-6 text-right">#{user.rank}</span>
                   {getMovementDisplay(user)}
                 </div>
               </td>
               <td className="px-6 py-4">
                 <div className="flex items-center gap-3">
-                  <img src={user.avatar} alt={user.name} className="w-8 h-8 rounded-full bg-zinc-800" />
+                  <img src={user.avatar} alt={user.name} className="w-8 h-8 rounded-full bg-surface-elevated" />
                   <div>
-                    <div className="font-medium text-zinc-200 group-hover:text-white transition-colors">{user.name}</div>
-                    <div className="text-xs text-zinc-500">{user.username}</div>
+                    <div className="font-medium text-foreground group-hover:text-foreground transition-colors">{user.name}</div>
+                    <div className="text-xs text-foreground-subtle">{user.username}</div>
                   </div>
                 </div>
               </td>
-              <td className={`px-6 py-4 text-right font-medium ${metric === 'XP' ? 'text-white' : 'text-zinc-400'}`}>
+              <td className={`px-6 py-4 text-right font-medium ${metric === 'XP' ? 'text-foreground' : 'text-foreground-muted'}`}>
                 {user.xp.toLocaleString()}
               </td>
-              <td className={`px-6 py-4 text-right font-medium ${metric === 'Accuracy' ? 'text-white' : 'text-zinc-400'}`}>
+              <td className={`px-6 py-4 text-right font-medium ${metric === 'Accuracy' ? 'text-foreground' : 'text-foreground-muted'}`}>
                 {user.accuracy}%
               </td>
-              <td className={`px-6 py-4 text-right font-medium ${metric === 'XLM' ? 'text-success' : 'text-zinc-400'}`}>
+              <td className={`px-6 py-4 text-right font-medium ${metric === 'XLM' ? 'text-success' : 'text-foreground-muted'}`}>
                 {user.xlmEarned} XLM
               </td>
-              <td className={`px-6 py-4 text-right font-medium ${metric === 'Challenges' ? 'text-white' : 'text-zinc-400'}`}>
+              <td className={`px-6 py-4 text-right font-medium ${metric === 'Challenges' ? 'text-foreground' : 'text-foreground-muted'}`}>
                 {user.challengesCompleted}
               </td>
             </motion.tr>
@@ -107,18 +107,18 @@ export function LeaderboardTable({ users, metric }: LeaderboardTableProps) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: index * 0.05 }}
-          className="bg-card border border-white/5 rounded-2xl p-4 flex items-center gap-4"
+          className="bg-card border border-border-subtle rounded-2xl p-4 flex items-center gap-4"
         >
           <div className="flex flex-col items-center justify-center min-w-[32px]">
-            <span className="text-zinc-400 font-bold text-sm mb-1">#{user.rank}</span>
+            <span className="text-foreground-muted font-bold text-sm mb-1">#{user.rank}</span>
             {getMovementDisplay(user)}
           </div>
           
-          <img src={user.avatar} alt={user.name} className="w-10 h-10 rounded-full bg-zinc-800 shrink-0" />
+          <img src={user.avatar} alt={user.name} className="w-10 h-10 rounded-full bg-surface-elevated shrink-0" />
           
           <div className="flex-1 min-w-0">
-            <div className="font-medium text-white truncate">{user.name}</div>
-            <div className="text-xs text-zinc-500 truncate">{user.username}</div>
+            <div className="font-medium text-foreground truncate">{user.name}</div>
+            <div className="text-xs text-foreground-subtle truncate">{user.username}</div>
           </div>
           
           <div className="text-right shrink-0">
@@ -128,8 +128,8 @@ export function LeaderboardTable({ users, metric }: LeaderboardTableProps) {
             {metric === "Challenges" && <div className="font-bold text-primary">{user.challengesCompleted} <span className="text-xs">Qs</span></div>}
             
             {/* Show a secondary metric as context depending on primary */}
-            {metric !== "XP" && <div className="text-xs text-zinc-500">{user.xp.toLocaleString()} XP</div>}
-            {metric === "XP" && <div className="text-xs text-zinc-500">{user.accuracy}% Acc</div>}
+            {metric !== "XP" && <div className="text-xs text-foreground-subtle">{user.xp.toLocaleString()} XP</div>}
+            {metric === "XP" && <div className="text-xs text-foreground-subtle">{user.accuracy}% Acc</div>}
           </div>
         </motion.div>
       ))}
@@ -144,7 +144,7 @@ export function LeaderboardTable({ users, metric }: LeaderboardTableProps) {
       {hasMore && (
         <button
           onClick={() => setIsExpanded(!isExpanded)}
-          className="mt-6 px-6 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 font-medium transition-colors text-sm"
+          className="mt-6 px-6 py-2.5 rounded-xl bg-surface hover:bg-surface-elevated text-foreground-muted font-medium transition-colors text-sm"
         >
           {isExpanded ? "Show Less" : "See More"}
         </button>
