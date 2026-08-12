@@ -38,7 +38,7 @@ export function TransactionHistory({ transactions }: TransactionHistoryProps) {
       case "Completed":
         return <span className="flex items-center gap-1.5 text-xs font-medium text-success bg-success/10 px-2 py-1 rounded-md border border-success/20"><CheckCircle2 className="w-3.5 h-3.5" /> Completed</span>
       case "Pending":
-        return <span className="flex items-center gap-1.5 text-xs font-medium text-warning bg-warning/10 px-2 py-1 rounded-md border border-warning/20"><Clock className="w-3.5 h-3.5" /> Pending</span>
+        return <span className="flex items-center gap-1.5 text-xs font-medium text-orange-500 bg-orange-500/10 px-2 py-1 rounded-md border border-orange-500/20"><Clock className="w-3.5 h-3.5" /> Pending</span>
       case "Failed":
         return <span className="flex items-center gap-1.5 text-xs font-medium text-danger bg-danger/10 px-2 py-1 rounded-md border border-danger/20"><AlertCircle className="w-3.5 h-3.5" /> Failed</span>
     }
@@ -47,11 +47,11 @@ export function TransactionHistory({ transactions }: TransactionHistoryProps) {
   const getTypeDisplay = (type: Transaction["type"]) => {
     switch (type) {
       case "Reward":
-        return <div className="flex items-center gap-2"><div className="w-8 h-8 rounded-lg bg-success/10 flex items-center justify-center shrink-0"><Coins className="w-4 h-4 text-success" /></div><span>Reward</span></div>
+        return <div className="flex items-center gap-2"><div className="w-8 h-8 rounded-lg bg-gold/10 flex items-center justify-center shrink-0"><Coins className="w-4 h-4 text-gold" /></div><span>Reward</span></div>
       case "Entry Fee":
-        return <div className="flex items-center gap-2"><div className="w-8 h-8 rounded-lg bg-danger/10 flex items-center justify-center shrink-0"><Activity className="w-4 h-4 text-danger" /></div><span>Entry Fee</span></div>
+        return <div className="flex items-center gap-2"><div className="w-8 h-8 rounded-lg bg-surface flex items-center justify-center shrink-0 border border-border-strong"><Activity className="w-4 h-4 text-foreground-muted" /></div><span>Entry Fee</span></div>
       case "Refund":
-        return <div className="flex items-center gap-2"><div className="w-8 h-8 rounded-lg bg-info/10 flex items-center justify-center shrink-0"><ShieldAlert className="w-4 h-4 text-info" /></div><span>Refund</span></div>
+        return <div className="flex items-center gap-2"><div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0"><ShieldAlert className="w-4 h-4 text-primary" /></div><span>Refund</span></div>
     }
   }
 
@@ -145,7 +145,7 @@ export function TransactionHistory({ transactions }: TransactionHistoryProps) {
                     <div className="text-xs text-foreground-subtle font-mono mt-0.5">{tx.id}</div>
                   </td>
                   <td className="px-6 py-4 text-right">
-                    <span className={`font-black ${tx.amount > 0 ? 'text-success' : 'text-danger'}`}>
+                    <span className={`font-black ${tx.amount > 0 ? 'text-gold' : 'text-foreground'}`}>
                       {tx.amount > 0 ? "+" : ""}{tx.amount} XLM
                     </span>
                   </td>
@@ -171,7 +171,7 @@ export function TransactionHistory({ transactions }: TransactionHistoryProps) {
             >
               <div className="flex justify-between items-start mb-3">
                 {getTypeDisplay(tx.type)}
-                <span className={`font-black ${tx.amount > 0 ? 'text-success' : 'text-danger'}`}>
+                <span className={`font-black ${tx.amount > 0 ? 'text-gold' : 'text-foreground'}`}>
                   {tx.amount > 0 ? "+" : ""}{tx.amount} XLM
                 </span>
               </div>

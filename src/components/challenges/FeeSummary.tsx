@@ -8,7 +8,7 @@ interface FeeSummaryProps {
 
 export function FeeSummary({ fee, maxReward, potentialXp }: FeeSummaryProps) {
   return (
-    <div className="bg-gradient-to-br from-white/5 to-white/[0.02] border border-border-strong rounded-2xl p-4">
+    <div className="bg-surface border border-border-subtle rounded-2xl p-5 shadow-sm">
       <div className="flex items-center justify-between mb-4 pb-4 border-b border-border-subtle">
         <div className="flex items-center gap-2 text-foreground-muted">
           <Coins className="w-4 h-4 text-warning" />

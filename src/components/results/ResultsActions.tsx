@@ -1,6 +1,7 @@
 import { motion } from "framer-motion"
 import { RotateCcw, Plus, Trophy, Medal, ArrowLeft } from "lucide-react"
 import { useNavigate } from "react-router-dom"
+import { Button } from "@/components/ui/Button"
 
 interface ResultsActionsProps {
   onRetry: () => void
@@ -17,51 +18,56 @@ export function ResultsActions({ onRetry, onExit }: ResultsActionsProps) {
       transition={{ duration: 0.5, delay: 0.9 }}
       className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"
     >
-      <button 
+      <Button 
         onClick={onRetry}
-        className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-primary text-black font-bold hover:bg-primary/90 transition-colors shadow-[0_0_20px_rgba(var(--primary-rgb),0.3)] hover:shadow-[0_0_30px_rgba(var(--primary-rgb),0.5)] lg:col-span-1"
+        variant="outline"
+        className="w-full h-full py-4 lg:col-span-1 border-border-strong hover:bg-surface-elevated"
       >
-        <RotateCcw className="w-5 h-5" />
+        <RotateCcw className="w-5 h-5 mr-2" />
         <span>Retry Challenge</span>
-      </button>
+      </Button>
 
-      <button 
+      <Button 
         onClick={() => {
           onExit() // Cleans up first, then navigates
         }}
-        className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-surface border border-border-strong text-foreground font-medium hover:bg-surface-elevated transition-colors lg:col-span-1"
+        variant="primary"
+        className="w-full h-full py-4 lg:col-span-1"
       >
-        <Plus className="w-5 h-5 text-foreground-muted" />
+        <Plus className="w-5 h-5 mr-2" />
         <span>New AI Challenge</span>
-      </button>
+      </Button>
 
-      <button 
+      <Button 
         onClick={() => {
           navigate("/dashboard/leaderboard")
         }}
-        className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-surface border border-border-strong text-foreground font-medium hover:bg-surface-elevated transition-colors lg:col-span-1"
+        variant="outline"
+        className="w-full h-full py-4 lg:col-span-1 border-border-strong hover:bg-surface-elevated"
       >
-        <Trophy className="w-5 h-5 text-foreground-muted" />
+        <Trophy className="w-5 h-5 mr-2" />
         <span>Leaderboard</span>
-      </button>
+      </Button>
 
-      <button 
+      <Button 
         onClick={() => {
           navigate("/dashboard/badges")
         }}
-        className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-surface border border-border-strong text-foreground font-medium hover:bg-surface-elevated transition-colors lg:col-span-1"
+        variant="outline"
+        className="w-full h-full py-4 lg:col-span-1 border-border-strong hover:bg-surface-elevated"
       >
-        <Medal className="w-5 h-5 text-foreground-muted" />
+        <Medal className="w-5 h-5 mr-2" />
         <span>View Badges</span>
-      </button>
+      </Button>
 
-      <button 
+      <Button 
         onClick={onExit}
-        className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-surface border border-border-strong text-foreground font-medium hover:bg-surface-elevated transition-colors lg:col-span-1 sm:col-span-2 lg:col-span-1"
+        variant="outline"
+        className="w-full h-full py-4 lg:col-span-1 sm:col-span-2 lg:col-span-1 border-border-strong hover:bg-surface-elevated"
       >
-        <ArrowLeft className="w-5 h-5 text-foreground-muted" />
-        <span>Back to Dashboard</span>
-      </button>
+        <ArrowLeft className="w-5 h-5 mr-2" />
+        <span>Dashboard</span>
+      </Button>
     </motion.div>
   )
 }

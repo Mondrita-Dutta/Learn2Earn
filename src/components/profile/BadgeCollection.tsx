@@ -42,7 +42,7 @@ export function BadgeCollection({ badges }: BadgeCollectionProps) {
               className={`
                 whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border transition-colors
                 ${activeTab === tab.id 
-                  ? "bg-white text-black border-white" 
+                  ? "bg-teal-500/10 text-teal-400 border-teal-500/20" 
                   : "bg-surface text-foreground-muted border-border-strong hover:bg-surface-elevated hover:text-foreground"}
               `}
             >
@@ -68,15 +68,15 @@ export function BadgeCollection({ badges }: BadgeCollectionProps) {
                 relative p-4 rounded-2xl border flex flex-col items-center justify-center text-center transition-all
                 hover:-translate-y-1 hover:shadow-lg
                 ${isLocked 
-                  ? "bg-surface border-border-subtle opacity-50 grayscale hover:grayscale-0 hover:opacity-100" 
-                  : "bg-surface border-border-strong hover:bg-surface-elevated hover:border-primary/50"}
+                  ? "bg-surface border-border-subtle opacity-60 grayscale hover:grayscale-0 hover:opacity-100" 
+                  : "bg-surface border-border-strong hover:bg-surface-elevated hover:border-teal-500/50"}
               `}
             >
               <div className={`
                 w-16 h-16 rounded-full flex items-center justify-center mb-3
-                ${isLocked ? "bg-surface-elevated" : "bg-gradient-to-br from-primary/20 to-primary/5 shadow-[0_0_15px_rgba(var(--primary),0.2)]"}
+                ${isLocked ? "bg-surface-elevated" : "bg-gradient-to-br from-teal-500/20 to-teal-500/5 shadow-[0_0_15px_rgba(20,184,166,0.2)]"}
               `}>
-                {renderIcon(badge.icon, `w-8 h-8 ${isLocked ? 'text-foreground-subtle' : 'text-primary'}`)}
+                {renderIcon(badge.icon, `w-8 h-8 ${isLocked ? 'text-foreground-subtle' : 'text-teal-400'}`)}
               </div>
               
               <h4 className="text-sm font-bold text-foreground mb-1 leading-tight">{badge.name}</h4>
@@ -84,7 +84,7 @@ export function BadgeCollection({ badges }: BadgeCollectionProps) {
               {isInProgress && badge.progress !== undefined && (
                 <div className="w-full mt-2">
                   <div className="h-1.5 bg-surface-elevated rounded-full overflow-hidden">
-                    <div className="h-full bg-primary rounded-full" style={{ width: `${badge.progress}%` }} />
+                    <div className="h-full bg-teal-400 rounded-full" style={{ width: `${badge.progress}%` }} />
                   </div>
                   <div className="text-[10px] text-foreground-subtle mt-1">{badge.progress}%</div>
                 </div>
@@ -135,9 +135,9 @@ export function BadgeCollection({ badges }: BadgeCollectionProps) {
                   w-24 h-24 mx-auto rounded-full flex items-center justify-center mb-6
                   ${selectedBadge.status === 'locked' 
                     ? "bg-surface-elevated" 
-                    : "bg-gradient-to-br from-primary/20 to-primary/5 shadow-[0_0_30px_rgba(var(--primary),0.3)]"}
+                    : "bg-gradient-to-br from-teal-500/20 to-teal-500/5 shadow-[0_0_30px_rgba(20,184,166,0.2)]"}
                 `}>
-                  {renderIcon(selectedBadge.icon, `w-12 h-12 ${selectedBadge.status === 'locked' ? 'text-foreground-subtle' : 'text-primary'}`)}
+                  {renderIcon(selectedBadge.icon, `w-12 h-12 ${selectedBadge.status === 'locked' ? 'text-foreground-subtle' : 'text-teal-400'}`)}
                 </div>
 
                 <h2 className="text-2xl font-black text-foreground mb-2">{selectedBadge.name}</h2>
@@ -157,11 +157,11 @@ export function BadgeCollection({ badges }: BadgeCollectionProps) {
                 {selectedBadge.status === "in_progress" && selectedBadge.progress !== undefined && (
                   <div>
                     <div className="flex justify-between text-xs font-medium mb-1">
-                      <span className="text-primary">Progress</span>
+                      <span className="text-teal-400">Progress</span>
                       <span className="text-foreground-muted">{selectedBadge.progress}%</span>
                     </div>
                     <div className="h-2 w-full bg-surface-elevated rounded-full overflow-hidden">
-                      <div className="h-full bg-primary rounded-full" style={{ width: `${selectedBadge.progress}%` }} />
+                      <div className="h-full bg-teal-400 rounded-full" style={{ width: `${selectedBadge.progress}%` }} />
                     </div>
                   </div>
                 )}

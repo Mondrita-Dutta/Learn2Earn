@@ -32,14 +32,13 @@ export function ProfileHeader({ user: initialUser }: ProfileHeaderProps) {
   return (
     <>
       <div className="bg-card border border-border-subtle rounded-3xl p-6 md:p-8 relative overflow-hidden">
-        {/* Background glow */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[100px] rounded-full pointer-events-none" />
+        {/* Background glow removed for premium look */}
         
         <div className="flex flex-col md:flex-row gap-6 items-start md:items-center relative z-10">
           
           {/* Avatar */}
           <div className="relative group shrink-0">
-            <div className="w-24 h-24 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-primary/40 to-primary/10 p-1 border border-border-strong">
+            <div className="w-24 h-24 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-teal-500/20 to-teal-500/5 p-1 border border-border-strong">
               <img 
                 src={user.avatarUrl} 
                 alt={user.displayName} 
@@ -47,7 +46,7 @@ export function ProfileHeader({ user: initialUser }: ProfileHeaderProps) {
               />
             </div>
             {/* Level Badge Overlay */}
-            <div className="absolute -bottom-2 -right-2 bg-surface border border-primary/50 text-foreground font-bold text-xs px-2 py-1 rounded-lg shadow-[0_0_10px_rgba(var(--primary),0.3)]">
+            <div className="absolute -bottom-2 -right-2 bg-surface border border-yellow-500/50 text-foreground font-bold text-xs px-2 py-1 rounded-lg shadow-[0_0_10px_rgba(250,204,21,0.2)]">
               Lvl {user.currentLevel}
             </div>
           </div>
@@ -61,9 +60,9 @@ export function ProfileHeader({ user: initialUser }: ProfileHeaderProps) {
               </div>
               <button 
                 onClick={() => setIsEditModalOpen(true)}
-                className="flex items-center gap-2 px-4 py-2 bg-surface hover:bg-surface-elevated border border-border-subtle rounded-xl text-sm font-medium transition-colors w-fit"
+                className="flex items-center gap-2 px-4 py-2 bg-surface hover:bg-surface-elevated border border-border-strong hover:border-teal-500/50 rounded-xl text-sm font-medium transition-colors w-fit group"
               >
-                <Edit2 className="w-4 h-4" />
+                <Edit2 className="w-4 h-4 text-foreground-muted group-hover:text-teal-400 transition-colors" />
                 Edit Profile
               </button>
             </div>
@@ -74,24 +73,24 @@ export function ProfileHeader({ user: initialUser }: ProfileHeaderProps) {
 
             {/* Badges/Info Row */}
             <div className="flex flex-wrap items-center gap-3 text-sm">
-              <div className="flex items-center gap-1.5 text-foreground-muted bg-surface px-3 py-1.5 rounded-lg border border-border-subtle">
+              <div className="flex items-center gap-1.5 text-foreground-muted bg-surface px-3 py-1.5 rounded-lg border border-border-strong">
                 <Calendar className="w-4 h-4" />
                 {user.joinDate}
               </div>
-              <div className="flex items-center gap-1.5 text-foreground-muted bg-surface px-3 py-1.5 rounded-lg border border-border-subtle">
-                <Trophy className="w-4 h-4 text-yellow-500" />
+              <div className="flex items-center gap-1.5 text-foreground-muted bg-surface px-3 py-1.5 rounded-lg border border-border-strong">
+                <Trophy className="w-4 h-4 text-gold" />
                 Global Rank #{user.globalRank}
               </div>
               <button 
                 onClick={copyToClipboard}
-                className="flex items-center gap-2 text-foreground-muted bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-lg border border-primary/20 transition-colors group"
+                className="flex items-center gap-2 text-foreground-muted bg-surface hover:bg-surface-elevated px-3 py-1.5 rounded-lg border border-border-strong hover:border-gold/50 transition-colors group"
               >
-                <Wallet className="w-4 h-4 text-primary" />
+                <Wallet className="w-4 h-4 text-gold" />
                 <span className="font-mono">{shortenAddress(user.walletAddress)}</span>
                 {isCopied ? (
                   <Check className="w-3.5 h-3.5 text-success" />
                 ) : (
-                  <Copy className="w-3.5 h-3.5 text-foreground-subtle group-hover:text-primary transition-colors" />
+                  <Copy className="w-3.5 h-3.5 text-foreground-subtle group-hover:text-gold transition-colors" />
                 )}
               </button>
               

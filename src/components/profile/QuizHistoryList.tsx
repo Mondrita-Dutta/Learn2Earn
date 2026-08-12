@@ -17,7 +17,7 @@ export function QuizHistoryList({ history }: QuizHistoryListProps) {
       case "Failed":
         return <span className="flex items-center gap-1.5 text-xs font-medium text-danger bg-danger/10 px-2 py-1 rounded-md border border-danger/20"><XCircle className="w-3.5 h-3.5" /> Failed</span>
       case "In Progress":
-        return <span className="flex items-center gap-1.5 text-xs font-medium text-warning bg-warning/10 px-2 py-1 rounded-md border border-warning/20"><Clock className="w-3.5 h-3.5" /> In Progress</span>
+        return <span className="flex items-center gap-1.5 text-xs font-medium text-orange-500 bg-orange-500/10 px-2 py-1 rounded-md border border-orange-500/20"><Clock className="w-3.5 h-3.5" /> In Progress</span>
     }
   }
 
@@ -36,7 +36,7 @@ export function QuizHistoryList({ history }: QuizHistoryListProps) {
         <h3 className="text-lg font-bold text-foreground">Recent Challenges</h3>
         <Link 
           to="/dashboard/history" 
-          className="text-sm font-medium text-primary hover:text-primary/80 transition-colors flex items-center gap-1"
+          className="text-sm font-medium text-teal-400 hover:text-teal-300 transition-colors flex items-center gap-1"
         >
           View All <ChevronRight className="w-4 h-4" />
         </Link>
@@ -75,10 +75,10 @@ export function QuizHistoryList({ history }: QuizHistoryListProps) {
                   <div className="text-xs text-foreground-subtle mt-0.5">Accuracy</div>
                 </td>
                 <td className="px-6 py-4 text-right">
-                  <span className="font-medium text-primary">+{item.xpEarned}</span>
+                  <span className="font-medium text-yellow-500">+{item.xpEarned}</span>
                 </td>
                 <td className="px-6 py-4 text-right">
-                  <span className="font-medium text-success">+{item.xlmEarned}</span>
+                  <span className="font-medium text-gold">+{item.xlmEarned}</span>
                 </td>
                 <td className="px-6 py-4">
                   {getStatusDisplay(item.status)}

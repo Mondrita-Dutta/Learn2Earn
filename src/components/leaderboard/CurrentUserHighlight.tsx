@@ -34,10 +34,10 @@ export function CurrentUserHighlight({ user, metric }: CurrentUserHighlightProps
   return (
     <div className="sticky bottom-6 mt-8 z-30">
       <div className="relative">
-        <div className="absolute inset-0 bg-primary/20 blur-xl rounded-2xl pointer-events-none" />
+        <div className="absolute inset-0 bg-gold/10 blur-xl rounded-2xl pointer-events-none" />
         
-        <div className="relative bg-surface border border-primary/50 rounded-2xl p-4 flex items-center gap-4 shadow-2xl shadow-primary/10">
-          <div className="absolute -top-3 left-6 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
+        <div className="relative bg-surface-elevated border border-gold/30 rounded-2xl p-4 flex items-center gap-4 shadow-xl shadow-gold/5">
+          <div className="absolute -top-3 left-6 bg-gold text-black text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
             You
           </div>
           
@@ -56,15 +56,15 @@ export function CurrentUserHighlight({ user, metric }: CurrentUserHighlightProps
           <div className="flex items-center gap-4 md:gap-8 overflow-x-auto scrollbar-hide pr-2">
             <div className="flex flex-col items-end">
               <div className="text-xs text-foreground-subtle mb-0.5">XP</div>
-              <div className={`font-bold ${metric === 'XP' ? 'text-primary' : 'text-foreground'}`}>{user.xp.toLocaleString()}</div>
+              <div className={`font-bold ${metric === 'XP' ? 'text-yellow-500' : 'text-foreground'}`}>{user.xp.toLocaleString()}</div>
             </div>
             <div className="flex flex-col items-end">
               <div className="text-xs text-foreground-subtle mb-0.5">Accuracy</div>
-              <div className={`font-bold ${metric === 'Accuracy' ? 'text-primary' : 'text-foreground'}`}>{user.accuracy}%</div>
+              <div className={`font-bold ${metric === 'Accuracy' ? 'text-success' : 'text-foreground'}`}>{user.accuracy}%</div>
             </div>
             <div className="flex flex-col items-end hidden sm:flex">
               <div className="text-xs text-foreground-subtle mb-0.5">XLM</div>
-              <div className={`font-bold ${metric === 'XLM' ? 'text-success' : 'text-foreground'}`}>{user.xlmEarned}</div>
+              <div className={`font-bold ${metric === 'XLM' ? 'text-gold' : 'text-foreground'}`}>{user.xlmEarned}</div>
             </div>
             <div className="flex flex-col items-end hidden md:flex">
               <div className="text-xs text-foreground-subtle mb-0.5">Challenges</div>

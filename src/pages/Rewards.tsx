@@ -5,9 +5,12 @@ import { RewardOverview } from "@/components/rewards/RewardOverview"
 import { EarningsChart } from "@/components/rewards/EarningsChart"
 import { RewardBreakdown } from "@/components/rewards/RewardBreakdown"
 import { TransactionHistory } from "@/components/rewards/TransactionHistory"
+import { XpProgressCard } from "@/components/rewards/XpProgressCard"
+import { BadgesList } from "@/components/rewards/BadgesList"
 import { LoadingSkeleton, StatsGridSkeleton } from "@/components/ui/LoadingSkeleton"
 import { ErrorState } from "@/components/ui/ErrorState"
 import { mockRewardSummary, mockWalletSummary, mockRewardBreakdown, mockTransactions } from "@/lib/mock-rewards"
+import { mockProfileStats, mockBadges } from "@/lib/mock-profile"
 
 export function Rewards() {
   const [isLoading, setIsLoading] = useState(true)
@@ -41,12 +44,22 @@ export function Rewards() {
       
       {/* Page Header */}
       <div>
+        <motion.div 
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex items-center gap-2 mb-3"
+        >
+          <div className="h-px w-6 bg-gold/50" />
+          <span className="text-xs font-bold tracking-widest text-gold uppercase">
+            Your Progress
+          </span>
+        </motion.div>
         <motion.h1 
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-3xl md:text-4xl font-black text-foreground tracking-tight mb-2"
         >
-          Rewards
+          Rewards & Achievements
         </motion.h1>
         <motion.p 
           initial={{ opacity: 0, y: -10 }}
@@ -54,7 +67,7 @@ export function Rewards() {
           transition={{ delay: 0.1 }}
           className="text-foreground-muted"
         >
-          Track your XLM earnings, wallet balance, and challenge rewards.
+          Track your learning progress, XP, XLM earnings, and achievements.
         </motion.p>
       </div>
 
@@ -85,8 +98,11 @@ export function Rewards() {
             exit={{ opacity: 0 }}
             className="space-y-8"
           >
-            {/* Wallet Integration Card */}
-            <WalletCard wallet={mockWalletSummary} />
+            {/* Wallet Integration & XP Card */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <WalletCard wallet={mockWalletSummary} />
+              <XpProgressCard stats={mockProfileStats} />
+            </div>
 
             {/* High-level Statistics */}
             <RewardOverview summary={mockRewardSummary} />
@@ -100,6 +116,9 @@ export function Rewards() {
                 <RewardBreakdown breakdown={mockRewardBreakdown} />
               </div>
             </div>
+
+            {/* Badges Section */}
+            <BadgesList badges={mockBadges} />
 
             {/* Transaction Data Table */}
             <TransactionHistory transactions={mockTransactions} />

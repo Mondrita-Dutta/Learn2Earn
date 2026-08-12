@@ -8,7 +8,6 @@ interface UserPerformanceSummaryProps {
 export function UserPerformanceSummary({ summary }: UserPerformanceSummaryProps) {
   return (
     <div className="bg-card border border-border-subtle rounded-3xl p-6 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 blur-[50px] rounded-full pointer-events-none" />
       
       <h3 className="text-lg font-bold text-foreground mb-6 flex items-center justify-between relative z-10">
         Your Ranking
@@ -18,7 +17,7 @@ export function UserPerformanceSummary({ summary }: UserPerformanceSummaryProps)
       <div className="grid grid-cols-2 gap-4 relative z-10 mb-6">
         <div className="p-4 bg-surface rounded-2xl border border-border-subtle">
           <div className="flex items-center gap-2 text-foreground-muted text-xs font-medium mb-2">
-            <Trophy className="w-4 h-4 text-primary" />
+            <Trophy className="w-4 h-4 text-gold" />
             Rank
           </div>
           <div className="text-2xl font-bold text-foreground mb-1">#{summary.currentRank}</div>
@@ -45,7 +44,7 @@ export function UserPerformanceSummary({ summary }: UserPerformanceSummaryProps)
 
         <div className="p-4 bg-surface rounded-2xl border border-border-subtle">
           <div className="flex items-center gap-2 text-foreground-muted text-xs font-medium mb-2">
-            <Target className="w-4 h-4 text-info" />
+            <Target className="w-4 h-4 text-success" />
             Accuracy
           </div>
           <div className="text-2xl font-bold text-foreground">{summary.accuracy}%</div>

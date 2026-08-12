@@ -8,6 +8,7 @@
   
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
+  --color-surface-highlight: var(--surface-highlight);
   --color-surface-active: var(--surface-active);
   --color-card: var(--card);
   
@@ -15,44 +16,52 @@
   --color-border-subtle: var(--border-subtle);
   --color-border-strong: var(--border-strong);
   
-  --color-primary: #6D5DF6;
-  --color-secondary-accent: #A855F7;
-  --color-success: #22C55E;
-  --color-warning: #F59E0B;
-  --color-danger: #EF4444;
+  --color-primary: #2A7C76;
+  --color-primary-accent: #1F5F5A;
+  --color-secondary-accent: #2A7C76; /* Mapping to Teal since old accent was just secondary purple */
+  
+  --color-gold: #E08E36;
+  --color-sage: #749885;
+  --color-yellow: #E5B25D;
+  
+  --color-success: var(--color-sage);
+  --color-warning: #D97757;
+  --color-danger: #C55242;
 }
 
 @layer base {
   :root {
-    /* Light Mode */
-    --background: #fafafa;
-    --foreground: #09090b;
-    --foreground-muted: #52525b;
-    --foreground-subtle: #a1a1aa;
+    /* Light Mode - Warm Ivory */
+    --background: #F9F6F0;
+    --foreground: #281D17;
+    --foreground-muted: #6E685D;
+    --foreground-subtle: #A19A8E;
     
-    --surface: #f4f4f5;
-    --surface-elevated: #ffffff;
-    --surface-active: #e4e4e7;
-    --card: #ffffff;
+    --surface: #FFFFFF;
+    --surface-elevated: #F2EFE9;
+    --surface-highlight: #E8E4DB;
+    --surface-active: #DFDAD0;
+    --card: #FFFFFF;
     
-    --border-subtle: rgba(0, 0, 0, 0.08);
-    --border-strong: rgba(0, 0, 0, 0.15);
+    --border-subtle: rgba(0, 0, 0, 0.03);
+    --border-strong: rgba(0, 0, 0, 0.06);
   }
   
   .dark {
-    /* Dark Mode */
-    --background: #09090B;
-    --foreground: #f4f4f5;
-    --foreground-muted: #a1a1aa;
-    --foreground-subtle: #52525b;
+    /* Dark Mode - Deep Espresso */
+    --background: #14110E;
+    --foreground: #F9F6F0;
+    --foreground-muted: #A39B91;
+    --foreground-subtle: #7A7269;
     
-    --surface: #111113;
-    --surface-elevated: #18181B;
-    --surface-active: #27272a;
-    --card: #18181B;
+    --surface: #1E1612;
+    --surface-elevated: #281D17;
+    --surface-highlight: #342821;
+    --surface-active: #40322B;
+    --card: #1E1612;
     
-    --border-subtle: rgba(255, 255, 255, 0.05);
-    --border-strong: rgba(255, 255, 255, 0.12);
+    --border-subtle: rgba(255, 255, 255, 0.03);
+    --border-strong: rgba(255, 255, 255, 0.06);
   }
 
   * {
@@ -65,7 +74,26 @@
     font-family: "Geist", "Inter", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    /* Removed transition on body background to prevent slow transitions on scrollbars or layouts, specific components will animate */
+    font-weight: 400;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--foreground);
+  }
+
+  h1 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  h3, h4 {
+    font-weight: 500;
+    letter-spacing: -0.01em;
   }
 }
 
@@ -82,7 +110,7 @@
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--border-subtle);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.03);
   }
 
   .text-gradient {

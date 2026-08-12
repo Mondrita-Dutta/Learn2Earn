@@ -1,4 +1,4 @@
-import { AlertTriangle } from "lucide-react"
+import { AlertTriangle, RefreshCcw } from "lucide-react"
 import { motion } from "framer-motion"
 
 interface ErrorStateProps {
@@ -18,23 +18,24 @@ export function ErrorState({
 }: ErrorStateProps) {
   return (
     <motion.div 
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="flex flex-col items-center justify-center p-8 md:p-12 text-center bg-danger/5 border border-danger/20 rounded-3xl"
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      className="flex flex-col items-center justify-center p-8 md:p-12 text-center bg-card border border-danger/20 rounded-3xl shadow-sm"
     >
-      <div className="w-16 h-16 rounded-2xl bg-danger/10 flex items-center justify-center mb-5">
-        <AlertTriangle className="w-8 h-8 text-danger" />
+      <div className="w-16 h-16 rounded-2xl bg-danger/10 flex items-center justify-center mb-5 text-danger">
+        <AlertTriangle className="w-8 h-8" />
       </div>
-      <h3 className="text-xl font-bold text-danger mb-2">{title}</h3>
-      <p className="text-danger/70 mb-6 max-w-sm">
+      <h3 className="text-xl font-bold text-foreground mb-2 tracking-tight">{title}</h3>
+      <p className="text-foreground-muted mb-6 max-w-sm leading-relaxed">
         {message}
       </p>
       <div className="flex items-center gap-3">
         {onRetry && (
           <button 
             onClick={onRetry}
-            className="px-6 py-2.5 bg-danger hover:bg-danger/90 text-white rounded-xl font-medium transition-colors"
+            className="flex items-center gap-2 px-6 py-2.5 bg-surface hover:bg-surface-elevated text-foreground rounded-xl font-semibold transition-colors border border-border-subtle shadow-sm group"
           >
+            <RefreshCcw className="w-4 h-4 group-hover:rotate-180 transition-transform duration-500" />
             Try Again
           </button>
         )}

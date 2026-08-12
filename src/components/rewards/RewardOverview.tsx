@@ -12,8 +12,8 @@ export function RewardOverview({ summary }: RewardOverviewProps) {
       label: "Net Earnings", 
       value: `${summary.netXlmEarned.toFixed(2)} XLM`, 
       icon: Coins, 
-      color: "text-success", 
-      bg: "bg-success/10",
+      color: "text-gold", 
+      bg: "bg-gold/10",
       trend: "+12.5%",
       trendUp: true
     },
@@ -21,8 +21,8 @@ export function RewardOverview({ summary }: RewardOverviewProps) {
       label: "Total Entry Fees", 
       value: `${summary.totalEntryFees.toFixed(2)} XLM`, 
       icon: Activity, 
-      color: "text-danger", 
-      bg: "bg-danger/10",
+      color: "text-foreground-muted", 
+      bg: "bg-surface-elevated",
       trend: "-2.4%",
       trendUp: false
     },
@@ -39,8 +39,8 @@ export function RewardOverview({ summary }: RewardOverviewProps) {
       label: "Average Reward", 
       value: `${summary.averageReward.toFixed(2)} XLM`, 
       icon: TrendingUp, 
-      color: "text-primary", 
-      bg: "bg-primary/10",
+      color: "text-teal-400", 
+      bg: "bg-teal-400/10",
       trend: "+1.2%",
       trendUp: true
     },
@@ -62,7 +62,7 @@ export function RewardOverview({ summary }: RewardOverviewProps) {
               <div className={`w-12 h-12 rounded-xl ${card.bg} flex items-center justify-center`}>
                 <Icon className={`w-6 h-6 ${card.color}`} />
               </div>
-              <div className={`flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-md ${card.trendUp ? 'bg-success/10 text-success' : 'bg-danger/10 text-danger'}`}>
+              <div className={`flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-md ${card.trendUp ? 'bg-success/10 text-success' : 'bg-surface-elevated text-foreground-muted'}`}>
                 {card.trendUp ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
                 {card.trend}
               </div>

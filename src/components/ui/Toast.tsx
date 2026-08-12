@@ -51,7 +51,7 @@ function ToastItem({ toast }: { toast: ToastMessage }) {
       initial={{ opacity: 0, y: 50, scale: 0.95 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
-      className={`pointer-events-auto flex items-start gap-3 p-4 rounded-xl border shadow-lg backdrop-blur-xl ${config.bg} ${config.border}`}
+      className={`pointer-events-auto flex items-start gap-3 p-4 rounded-2xl border shadow-lg bg-surface ${config.border}`}
     >
       <div className={`mt-0.5 ${config.iconColor}`}>
         {config.icon}

@@ -38,7 +38,7 @@ export function SearchAndFilter({
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search learners..."
-          className="w-full bg-surface border border-border-strong rounded-2xl py-3.5 pl-11 pr-12 text-foreground placeholder:text-foreground-subtle focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all"
+          className="w-full bg-surface border border-border-strong rounded-2xl py-3.5 pl-11 pr-12 text-foreground placeholder:text-foreground-subtle focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50 transition-all"
         />
         {searchQuery && (
           <button 
@@ -59,7 +59,7 @@ export function SearchAndFilter({
             className={`
               whitespace-nowrap px-4 py-2 rounded-full text-xs font-medium border transition-colors
               ${selectedTopic === topic 
-                ? "bg-white text-black border-white" 
+                ? "bg-primary/10 text-primary border-primary/20" 
                 : "bg-surface text-foreground-muted border-border-strong hover:bg-surface-elevated hover:text-foreground"}
             `}
           >

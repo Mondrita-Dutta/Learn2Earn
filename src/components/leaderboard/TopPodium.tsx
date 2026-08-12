@@ -43,9 +43,9 @@ export function TopPodium({ topUsers, metric }: TopPodiumProps) {
         }
         
         const glowColors = {
-          1: "rgba(250, 204, 21, 0.2)",
-          2: "rgba(212, 212, 216, 0.15)",
-          3: "rgba(180, 83, 9, 0.15)"
+          1: "rgba(250, 204, 21, 0.1)",
+          2: "rgba(212, 212, 216, 0.05)",
+          3: "rgba(180, 83, 9, 0.05)"
         }
 
         const heights = {
@@ -70,9 +70,9 @@ export function TopPodium({ topUsers, metric }: TopPodiumProps) {
           >
             {/* Rank Icon */}
             <div className={`absolute -top-10 sm:-top-12 z-20 transition-transform ${isFirst ? 'scale-110' : ''}`}>
-              {position === 1 && <Crown className="w-10 h-10 sm:w-12 sm:h-12 text-yellow-400 drop-shadow-[0_0_15px_rgba(250,204,21,0.5)]" />}
-              {position === 2 && <Medal className="w-8 h-8 sm:w-10 sm:h-10 text-foreground-muted drop-shadow-[0_0_10px_rgba(212,212,216,0.3)]" />}
-              {position === 3 && <Award className="w-7 h-7 sm:w-8 sm:h-8 text-amber-600 drop-shadow-[0_0_10px_rgba(180,83,9,0.3)]" />}
+              {position === 1 && <Crown className="w-10 h-10 sm:w-12 sm:h-12 text-yellow-400 drop-shadow-md" />}
+              {position === 2 && <Medal className="w-8 h-8 sm:w-10 sm:h-10 text-zinc-400 drop-shadow-sm" />}
+              {position === 3 && <Award className="w-7 h-7 sm:w-8 sm:h-8 text-amber-600 drop-shadow-sm" />}
             </div>
 
             {/* Avatar */}
@@ -84,12 +84,11 @@ export function TopPodium({ topUsers, metric }: TopPodiumProps) {
 
             {/* Podium Base */}
             <div 
-              className={`w-full ${heights[position as 1|2|3]} rounded-t-2xl relative flex flex-col items-center pt-4 sm:pt-6 px-2 text-center overflow-hidden border border-border-subtle border-b-0`}
+              className={`w-full ${heights[position as 1|2|3]} rounded-t-2xl relative flex flex-col items-center pt-4 sm:pt-6 px-2 text-center overflow-hidden border border-border-subtle border-b-0 bg-surface`}
               style={{
                 background: `linear-gradient(to bottom, ${glowColors[position as 1|2|3]}, transparent)`
               }}
             >
-              <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-20 mix-blend-overlay pointer-events-none" />
               
               <span className={`text-3xl font-black opacity-10 absolute bottom-2`}>#{position}</span>
               

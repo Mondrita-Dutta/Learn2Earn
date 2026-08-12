@@ -45,6 +45,16 @@ export function Leaderboard() {
       {/* Header Section */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
+          <motion.div 
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="flex items-center gap-2 mb-3"
+          >
+            <div className="h-px w-6 bg-gold/50" />
+            <span className="text-xs font-bold tracking-widest text-gold uppercase">
+              Learn • Compete • Grow
+            </span>
+          </motion.div>
           <motion.h1 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -56,7 +66,7 @@ export function Leaderboard() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-foreground-muted"
+            className="text-foreground-muted max-w-lg"
           >
             Compete with learners around the world, climb the rankings, and prove your skills.
           </motion.p>

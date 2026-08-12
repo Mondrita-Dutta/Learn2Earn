@@ -15,21 +15,19 @@ export function XpEarnedCard({ xp }: XpEarnedCardProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.1 }}
-      className="bg-card border border-border-subtle rounded-3xl p-6 relative overflow-hidden"
+      className="bg-card border border-border-subtle rounded-3xl p-6 relative overflow-hidden shadow-sm"
     >
-      <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-[50px] rounded-full pointer-events-none" />
-      
       <div className="flex items-center justify-between mb-6 relative z-10">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-            <Sparkles className="w-5 h-5 text-primary" />
+          <div className="w-10 h-10 rounded-xl bg-warning/10 border border-warning/20 flex items-center justify-center">
+            <Sparkles className="w-5 h-5 text-warning" />
           </div>
           <div>
             <h3 className="text-foreground font-bold tracking-tight">Experience</h3>
-            <span className="text-sm text-foreground-muted">Level Progression</span>
+            <span className="text-[10px] uppercase font-bold tracking-wider text-foreground-subtle">Level Progression</span>
           </div>
         </div>
-        <div className="flex items-center gap-2 bg-primary/10 text-primary px-3 py-1.5 rounded-full">
+        <div className="flex items-center gap-2 bg-warning/10 text-warning px-3 py-1.5 rounded-full border border-warning/20">
           <TrendingUp className="w-4 h-4" />
           <span className="text-sm font-bold">+{xp.earnedXp} XP</span>
         </div>
@@ -37,12 +35,11 @@ export function XpEarnedCard({ xp }: XpEarnedCardProps) {
 
       {xp.didLevelUp && (
         <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="mb-6 bg-gradient-to-r from-primary/20 to-primary/5 border border-primary/20 rounded-xl p-4 text-center relative overflow-hidden"
+          className="mb-6 bg-warning/10 border border-warning/20 rounded-xl p-4 text-center relative overflow-hidden"
         >
-          <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-30 mix-blend-overlay pointer-events-none" />
-          <span className="text-primary font-bold block mb-1">🎉 Level Up!</span>
+          <span className="text-warning font-bold block mb-1">🎉 Level Up!</span>
           <span className="text-foreground text-sm">You are now Level {xp.currentLevel}</span>
         </motion.div>
       )}
@@ -59,7 +56,7 @@ export function XpEarnedCard({ xp }: XpEarnedCardProps) {
           </div>
         </div>
         
-        <div className="w-full h-3 bg-surface rounded-full overflow-hidden relative">
+        <div className="w-full h-2 bg-surface rounded-full overflow-hidden relative">
           {/* Previous Progress */}
           <div 
             className="absolute top-0 left-0 h-full bg-surface-elevated"
@@ -67,7 +64,7 @@ export function XpEarnedCard({ xp }: XpEarnedCardProps) {
           />
           {/* New Progress */}
           <motion.div 
-            className="absolute top-0 left-0 h-full bg-primary"
+            className="absolute top-0 left-0 h-full bg-warning"
             initial={{ width: `${Math.min(100, (xp.previousXp / xp.xpForNextLevel) * 100)}%` }}
             animate={{ width: `${progressPercent}%` }}
             transition={{ duration: 1.5, ease: "easeOut", delay: 0.5 }}

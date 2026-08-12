@@ -8,15 +8,15 @@ interface BadgeCardProps {
 
 export function BadgeCard({ icon, title, isLocked = false }: BadgeCardProps) {
   return (
-    <div className={`relative flex flex-col items-center justify-center p-4 bg-card border border-border-subtle rounded-2xl group transition-all duration-300 ${isLocked ? 'opacity-50 grayscale' : 'hover:border-primary/30 hover:bg-surface'}`}>
-      <div className={`w-12 h-12 flex items-center justify-center rounded-xl mb-3 ${isLocked ? 'bg-surface' : 'bg-primary/10 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(109,93,246,0.3)]'}`}>
+    <div className={`relative flex flex-col items-center justify-center p-6 bg-card border border-border-subtle rounded-3xl group transition-all duration-300 shadow-sm ${isLocked ? 'opacity-50 grayscale' : 'hover:border-gold/30 hover:shadow-md'}`}>
+      <div className={`w-14 h-14 flex items-center justify-center rounded-2xl mb-4 ${isLocked ? 'bg-surface' : 'bg-gold/10 text-gold group-hover:scale-110 transition-transform'}`}>
         {icon}
       </div>
-      <span className="text-sm font-semibold text-center text-foreground-muted">
+      <span className="text-sm font-bold text-center text-foreground group-hover:text-gold transition-colors">
         {title}
       </span>
       {isLocked && (
-        <div className="absolute inset-0 backdrop-blur-[2px] rounded-2xl flex items-center justify-center">
+        <div className="absolute inset-0 backdrop-blur-[1px] rounded-3xl flex items-center justify-center">
         </div>
       )}
     </div>

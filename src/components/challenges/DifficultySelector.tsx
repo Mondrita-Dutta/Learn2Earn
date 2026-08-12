@@ -15,7 +15,7 @@ export function DifficultySelector({ selected, onSelect }: DifficultySelectorPro
       icon: Zap, 
       color: "text-success", 
       bg: "bg-success/10",
-      border: "border-success/50",
+      border: "border-success/30",
       xp: "1x",
       desc: "Beginner level concepts"
     },
@@ -25,7 +25,7 @@ export function DifficultySelector({ selected, onSelect }: DifficultySelectorPro
       icon: Shield, 
       color: "text-warning", 
       bg: "bg-warning/10",
-      border: "border-warning/50",
+      border: "border-warning/30",
       xp: "1.5x",
       desc: "Intermediate knowledge"
     },
@@ -35,7 +35,7 @@ export function DifficultySelector({ selected, onSelect }: DifficultySelectorPro
       icon: Flame, 
       color: "text-danger", 
       bg: "bg-danger/10",
-      border: "border-danger/50",
+      border: "border-danger/30",
       xp: "2x",
       desc: "Advanced edge cases"
     }
@@ -53,10 +53,10 @@ export function DifficultySelector({ selected, onSelect }: DifficultySelectorPro
             <button
               key={opt.id}
               onClick={() => onSelect(opt.id)}
-              className={`relative p-3 rounded-xl border text-left transition-all ${
+              className={`relative p-3.5 rounded-xl border text-left transition-all ${
                 isSelected 
-                  ? `${opt.bg} ${opt.border} shadow-lg` 
-                  : "bg-surface border-border-subtle hover:bg-surface-elevated"
+                  ? `${opt.bg} ${opt.border} shadow-sm -translate-y-0.5` 
+                  : "bg-surface border-border-subtle hover:bg-surface-elevated hover:border-border-strong hover:-translate-y-0.5"
               }`}
             >
               <div className="flex items-center justify-between mb-2">

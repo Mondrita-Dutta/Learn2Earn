@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom"
 import type { Topic } from "@/lib/dummy-topics"
 import type { Difficulty } from "./DifficultySelector"
 import type { QuestionCount } from "./QuestionSelector"
+import { Button } from "@/components/ui/Button"
 
 interface ConfirmationModalProps {
   isOpen: boolean
@@ -42,10 +43,8 @@ export function ConfirmationModal({
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="bg-card border border-border-strong rounded-3xl p-6 md:p-8 w-full max-w-lg relative z-10 shadow-2xl overflow-hidden"
+            className="bg-card border border-border-subtle rounded-3xl p-6 md:p-8 w-full max-w-lg relative z-10 shadow-xl overflow-hidden"
           >
-            {/* Background Glow */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[80px] rounded-full pointer-events-none" />
 
             <button 
               onClick={onClose}
@@ -93,14 +92,16 @@ export function ConfirmationModal({
             </div>
 
             <div className="flex gap-4">
-              <button 
+              <Button 
                 onClick={onClose}
-                className="flex-1 py-4 rounded-xl font-semibold text-foreground bg-surface hover:bg-surface-elevated transition-colors border border-border-strong"
+                variant="outline"
+                className="flex-1 py-4"
               >
                 Cancel
-              </button>
-              <button 
-                className="flex-[2] flex items-center justify-center gap-2 py-4 rounded-xl font-semibold text-white bg-primary hover:bg-primary/90 transition-all shadow-[0_0_20px_rgba(109,93,246,0.3)] hover:shadow-[0_0_30px_rgba(109,93,246,0.5)]"
+              </Button>
+              <Button 
+                variant="primary"
+                className="flex-[2] py-4 group"
                 onClick={() => {
                   onClose()
                   const { icon, ...topicWithoutIcon } = topic
@@ -115,9 +116,9 @@ export function ConfirmationModal({
                   })
                 }}
               >
-                <Sparkles className="w-5 h-5" />
+                <Sparkles className="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform" />
                 Pay & Generate
-              </button>
+              </Button>
             </div>
           </motion.div>
         </div>

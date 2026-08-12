@@ -7,6 +7,8 @@ import { QuestionSelector, type QuestionCount } from "@/components/challenges/Qu
 import { FeeSummary } from "@/components/challenges/FeeSummary"
 import { AIPreview } from "@/components/challenges/AIPreview"
 import { ConfirmationModal } from "@/components/challenges/ConfirmationModal"
+import { Card } from "@/components/ui/Card"
+import { Button } from "@/components/ui/Button"
 
 export function TopicDetails() {
   const { topicId } = useParams()
@@ -53,12 +55,10 @@ export function TopicDetails() {
         Back to Challenges
       </button>
 
-      <div className="bg-card border border-border-subtle rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 blur-[100px] rounded-full pointer-events-none" />
-        
+      <Card className="p-6 sm:p-10 relative overflow-hidden shadow-none border-border-subtle bg-surface">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-6 mb-10 relative z-10">
-          <div className="w-16 h-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-6 mb-10 relative z-10 border-b border-border-subtle pb-8">
+          <div className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 text-primary flex items-center justify-center shrink-0">
             <Icon className="w-8 h-8" />
           </div>
           <div>
@@ -88,17 +88,18 @@ export function TopicDetails() {
             <AIPreview />
             
             <div className="pt-4">
-              <button 
+              <Button 
                 onClick={() => setIsModalOpen(true)}
-                className="w-full flex items-center justify-center gap-2 py-4 rounded-xl font-semibold text-white bg-primary hover:bg-primary/90 transition-all shadow-[0_0_20px_rgba(109,93,246,0.3)] hover:shadow-[0_0_30px_rgba(109,93,246,0.5)] group"
+                variant="primary"
+                className="w-full py-4 text-base group"
               >
-                <Sparkles className="w-5 h-5 group-hover:rotate-12 transition-transform" />
+                <Sparkles className="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform" />
                 Generate AI Challenge
-              </button>
+              </Button>
             </div>
           </div>
         </div>
-      </div>
+      </Card>
 
       <ConfirmationModal
         isOpen={isModalOpen}

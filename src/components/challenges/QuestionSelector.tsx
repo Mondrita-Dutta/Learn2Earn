@@ -25,10 +25,10 @@ export function QuestionSelector({ selected, onSelect }: QuestionSelectorProps) 
             <button
               key={opt.count}
               onClick={() => onSelect(opt.count)}
-              className={`relative p-3 rounded-xl border text-left transition-all ${
+              className={`relative p-3.5 rounded-xl border text-left transition-all ${
                 isSelected 
-                  ? "bg-primary/10 border-primary/50 shadow-[0_0_15px_rgba(109,93,246,0.2)]" 
-                  : "bg-surface border-border-subtle hover:bg-surface-elevated hover:border-border-strong"
+                  ? "bg-primary/5 border-primary/40 shadow-sm -translate-y-0.5" 
+                  : "bg-surface border-border-subtle hover:bg-surface-elevated hover:border-border-strong hover:-translate-y-0.5"
               }`}
             >
               <div className={`text-lg font-bold mb-2 ${isSelected ? 'text-foreground' : 'text-foreground-muted'}`}>

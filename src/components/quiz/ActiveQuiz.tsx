@@ -5,6 +5,7 @@ import type { QuizQuestion } from "@/lib/dummy-quiz"
 import { OptionCard } from "./OptionCard"
 import { PauseModal } from "./PauseModal"
 import { SubmitModal } from "./SubmitModal"
+import { Button } from "@/components/ui/Button"
 
 interface ActiveQuizProps {
   questions: QuizQuestion[]
@@ -64,38 +65,52 @@ export function ActiveQuiz({ questions, onComplete }: ActiveQuizProps) {
     <div className="flex-1 flex flex-col xl:flex-row h-full overflow-hidden">
       
       {/* Main Quiz Area */}
-      <div className="flex-1 flex flex-col h-full relative overflow-y-auto custom-scrollbar">
+      <div className="flex-1 flex flex-col h-full relative overflow-y-auto custom-scrollbar bg-background">
         
         {/* Top Progress Header */}
-        <div className="p-6 pb-0 max-w-4xl w-full mx-auto">
+        <div className="p-4 sm:p-6 pb-0 max-w-3xl w-full mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
             <div>
-              <div className="text-sm text-foreground-muted font-medium mb-1">
-                Question {currentIndex + 1} of {questions.length}
+              <div className="flex items-center gap-2 sm:gap-3 mb-1.5">
+                <span className="font-bold text-base sm:text-lg tracking-tight text-primary">
+                  Learn2Earn
+                </span>
+                <div className="w-1 h-1 rounded-full bg-border-strong" />
+                <span className="text-sm font-semibold text-foreground truncate max-w-[150px] sm:max-w-[200px]">
+                  {currentQuestion.category}
+                </span>
+                <div className="hidden sm:block w-1 h-1 rounded-full bg-border-strong" />
+                <span className={`hidden sm:inline-flex text-xs font-semibold px-2 py-0.5 rounded-md ${
+                  currentQuestion.difficulty === 'Easy' ? 'bg-success/10 text-success' :
+                  currentQuestion.difficulty === 'Medium' ? 'bg-warning/10 text-warning' :
+                  'bg-danger/10 text-danger'
+                }`}>
+                  {currentQuestion.difficulty}
+                </span>
               </div>
-              <div className="text-2xl font-bold text-foreground tracking-tight">
-                {currentQuestion.category}
+              <div className="text-sm text-foreground-muted font-medium">
+                Question {currentIndex + 1} <span className="text-foreground-subtle">/ {questions.length}</span>
               </div>
             </div>
             
-            <div className="flex items-center gap-4">
-              <div className={`px-4 py-2 rounded-xl flex items-center gap-2 font-mono font-bold text-lg border ${
-                isLowTime 
-                  ? 'bg-danger/10 text-danger border-danger/20 animate-pulse' 
-                  : 'bg-surface text-foreground border-border-subtle'
+            <div className="flex items-center gap-3">
+              <div className={`px-4 py-2 rounded-xl flex items-center gap-2 font-mono font-bold text-sm sm:text-base transition-colors ${
+                timeLeft < 30 ? 'bg-danger/10 text-danger animate-pulse' :
+                isLowTime ? 'bg-warning/10 text-warning' :
+                'bg-surface text-primary border border-border-subtle'
               }`}>
                 {formatTime(timeLeft)}
               </div>
               <button 
                 onClick={() => setIsPauseOpen(true)}
-                className="w-10 h-10 flex items-center justify-center rounded-xl bg-surface hover:bg-surface-elevated text-foreground-muted hover:text-foreground transition-colors"
+                className="w-10 h-10 flex items-center justify-center rounded-xl bg-surface border border-border-subtle hover:bg-surface-elevated text-foreground-muted hover:text-foreground transition-colors"
               >
                 <Pause className="w-4 h-4" />
               </button>
             </div>
           </div>
           
-          <div className="w-full h-1.5 bg-surface rounded-full overflow-hidden">
+          <div className="w-full h-1 bg-surface-elevated rounded-full overflow-hidden">
             <motion.div 
               className="h-full bg-primary"
               initial={{ width: "0%" }}
@@ -103,23 +118,10 @@ export function ActiveQuiz({ questions, onComplete }: ActiveQuizProps) {
               transition={{ duration: 0.3 }}
             />
           </div>
-
-          {/* Mobile Stats Row (Hidden on Desktop) */}
-          <div className="flex items-center justify-between xl:hidden mt-4 bg-surface border border-border-subtle rounded-xl p-3">
-            <div className="flex flex-col">
-              <span className="text-[10px] text-foreground-subtle uppercase">Est. Reward</span>
-              <span className="text-sm font-bold text-success">~12.5 XLM</span>
-            </div>
-            <div className="w-px h-8 bg-surface-elevated" />
-            <div className="flex flex-col text-right">
-              <span className="text-[10px] text-foreground-subtle uppercase">Accuracy</span>
-              <span className="text-sm font-bold text-primary">85%</span>
-            </div>
-          </div>
         </div>
 
         {/* Question Card */}
-        <div className="flex-1 p-6 flex flex-col max-w-4xl w-full mx-auto">
+        <div className="flex-1 p-4 sm:p-6 flex flex-col max-w-3xl w-full mx-auto">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentQuestion.id}
@@ -129,29 +131,30 @@ export function ActiveQuiz({ questions, onComplete }: ActiveQuizProps) {
               transition={{ duration: 0.2 }}
               className="flex-1 flex flex-col"
             >
-              <div className="bg-card border border-border-subtle rounded-3xl p-6 sm:p-8 mb-6 shadow-xl">
-                <div className="inline-flex px-2.5 py-1 rounded-full bg-surface text-xs font-semibold text-foreground-muted mb-4">
-                  {currentQuestion.difficulty}
+              <div className="bg-card border border-border-subtle rounded-3xl p-6 sm:p-10 mb-6 shadow-sm">
+                <div className="text-[10px] font-bold text-foreground-subtle uppercase tracking-widest mb-4">
+                  {currentQuestion.category} • {currentQuestion.difficulty}
                 </div>
-                <h3 className="text-xl sm:text-2xl font-semibold text-foreground leading-relaxed mb-6">
+                <h3 className="text-xl sm:text-2xl font-semibold text-foreground leading-relaxed mb-8">
                   {currentQuestion.question}
                 </h3>
                 
                 {currentQuestion.codeSnippet && (
-                  <div className="bg-[#0D0D0F] border border-border-strong rounded-xl p-4 overflow-x-auto mb-6">
-                    <pre className="text-sm font-mono text-foreground-muted">
+                  <div className="bg-[#0A0A0B] border border-border-subtle rounded-2xl p-5 overflow-x-auto mb-8 shadow-inner">
+                    <pre className="text-sm font-mono text-foreground-muted leading-relaxed">
                       <code>{currentQuestion.codeSnippet}</code>
                     </pre>
                   </div>
                 )}
 
                 <div className="space-y-3">
-                  {currentQuestion.options.map((opt) => (
+                  {currentQuestion.options.map((opt, index) => (
                     <OptionCard
                       key={opt.id}
                       option={opt}
                       isSelected={answers[currentQuestion.id] === opt.id}
                       onClick={() => handleSelect(opt.id)}
+                      index={index}
                     />
                   ))}
                 </div>
@@ -160,71 +163,67 @@ export function ActiveQuiz({ questions, onComplete }: ActiveQuizProps) {
           </AnimatePresence>
 
           {/* Bottom Navigation */}
-          <div className="flex items-center justify-between pt-4 pb-8">
-            <button
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 pb-8">
+            <Button
               onClick={handlePrev}
               disabled={currentIndex === 0}
-              className="px-6 py-3 rounded-xl font-semibold text-foreground bg-surface hover:bg-surface-elevated disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
+              variant="outline"
+              className="w-full sm:w-auto px-6 py-3"
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ChevronLeft className="w-4 h-4 mr-2" />
               Previous
-            </button>
+            </Button>
             
-            <div className="flex items-center gap-3">
-              <button
+            <div className="flex items-center gap-3 w-full sm:w-auto">
+              <Button
                 onClick={handleNext}
-                className="px-6 py-3 rounded-xl font-semibold text-foreground-muted hover:text-foreground hover:bg-surface transition-colors flex items-center gap-2"
+                variant="outline"
+                className="flex-1 sm:flex-none px-6 py-3"
               >
                 Skip
-                <Flag className="w-4 h-4" />
-              </button>
+                <Flag className="w-4 h-4 ml-2" />
+              </Button>
               
               {isLastQuestion ? (
-                <button
+                <Button
                   onClick={() => setIsSubmitOpen(true)}
-                  className="px-6 py-3 rounded-xl font-semibold text-foreground bg-success hover:bg-success/90 transition-all shadow-[0_0_20px_rgba(34,197,94,0.3)] flex items-center gap-2"
+                  variant="primary"
+                  className="flex-[2] sm:flex-none px-8 py-3 !bg-success hover:!bg-success/90 !text-white"
                 >
                   Submit Challenge
-                  <CheckCircle2 className="w-4 h-4" />
-                </button>
+                  <CheckCircle2 className="w-4 h-4 ml-2" />
+                </Button>
               ) : (
-                <button
+                <Button
                   onClick={handleNext}
-                  className="px-6 py-3 rounded-xl font-semibold text-white bg-primary hover:bg-primary/90 transition-all shadow-[0_0_20px_rgba(109,93,246,0.3)] flex items-center gap-2"
+                  variant="primary"
+                  className="flex-[2] sm:flex-none px-8 py-3"
                 >
                   Next
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
               )}
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Right Sidebar (Desktop) */}
-      <div className="w-[320px] hidden xl:flex flex-col bg-card border-l border-border-subtle h-full relative">
-        <div className="p-6 sticky top-0">
-          <h4 className="text-lg font-bold text-foreground mb-6">Challenge Info</h4>
-          
-          <div className="space-y-4">
-            <div className="p-4 bg-surface border border-border-subtle rounded-2xl">
-              <div className="text-xs text-foreground-subtle mb-1">Progress</div>
-              <div className="text-xl font-bold text-foreground">{answeredCount} / {questions.length}</div>
-              <div className="text-xs text-foreground-muted mt-1">Questions answered</div>
+          {/* Compact Info Panel (Under Question Card) */}
+          <div className="flex flex-row items-center justify-between gap-4 p-4 mb-8 bg-surface border border-border-subtle rounded-2xl">
+            <div className="flex flex-col">
+              <span className="text-[10px] font-bold text-foreground-subtle uppercase tracking-wider mb-1">Potential XP</span>
+              <span className="text-sm font-semibold text-warning">+250 XP</span>
             </div>
-            
-            <div className="p-4 bg-surface border border-border-subtle rounded-2xl">
-              <div className="text-xs text-foreground-subtle mb-1">Estimated Reward</div>
-              <div className="text-xl font-bold text-success">~12.5 XLM</div>
-              <div className="text-xs text-foreground-muted mt-1">Based on current difficulty</div>
+            <div className="w-px h-8 bg-border-subtle hidden sm:block" />
+            <div className="flex flex-col sm:items-center">
+              <span className="text-[10px] font-bold text-foreground-subtle uppercase tracking-wider mb-1">Max Reward</span>
+              <span className="text-sm font-semibold text-warning">Up to 12.5 XLM</span>
             </div>
-
-            <div className="p-4 bg-primary/10 border border-primary/20 rounded-2xl">
-              <div className="text-xs text-primary/70 mb-1">Current Accuracy</div>
-              <div className="text-xl font-bold text-primary">85%</div>
-              <div className="text-xs text-primary/60 mt-1">Simulated projection</div>
+            <div className="w-px h-8 bg-border-subtle hidden sm:block" />
+            <div className="flex flex-col items-end">
+              <span className="text-[10px] font-bold text-foreground-subtle uppercase tracking-wider mb-1">Accuracy</span>
+              <span className="text-sm font-semibold text-primary">85%</span>
             </div>
           </div>
+
         </div>
       </div>
 

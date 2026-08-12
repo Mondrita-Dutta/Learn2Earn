@@ -18,8 +18,8 @@ export function TopicPerformance({ topics }: TopicPerformanceProps) {
       
       {/* Quick Insights */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-        <div className="bg-success/10 border border-success/20 rounded-2xl p-4 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-success/20 flex items-center justify-center shrink-0">
+        <div className="bg-surface border border-success/30 rounded-2xl p-4 flex items-center gap-4 shadow-sm shadow-success/5">
+          <div className="w-12 h-12 rounded-xl bg-success/10 flex items-center justify-center shrink-0">
             <TrendingUp className="w-6 h-6 text-success" />
           </div>
           <div>
@@ -29,12 +29,12 @@ export function TopicPerformance({ topics }: TopicPerformanceProps) {
           </div>
         </div>
 
-        <div className="bg-warning/10 border border-warning/20 rounded-2xl p-4 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-warning/20 flex items-center justify-center shrink-0">
-            <Target className="w-6 h-6 text-warning" />
+        <div className="bg-surface border border-yellow-500/30 rounded-2xl p-4 flex items-center gap-4 shadow-sm shadow-yellow-500/5">
+          <div className="w-12 h-12 rounded-xl bg-yellow-500/10 flex items-center justify-center shrink-0">
+            <Target className="w-6 h-6 text-yellow-500" />
           </div>
           <div>
-            <div className="text-xs font-medium text-warning mb-1">Needs Improvement</div>
+            <div className="text-xs font-medium text-yellow-500 mb-1">Needs Improvement</div>
             <div className="font-bold text-foreground">{needsImprovement?.topicName || "N/A"}</div>
             <div className="text-xs text-foreground-muted mt-0.5">{needsImprovement?.accuracy}% Accuracy</div>
           </div>
@@ -56,8 +56,8 @@ export function TopicPerformance({ topics }: TopicPerformanceProps) {
                 transition={{ duration: 1, delay: idx * 0.1 }}
                 className={`h-full rounded-full ${
                   topic.accuracy >= 90 ? 'bg-success' :
-                  topic.accuracy >= 75 ? 'bg-primary' :
-                  topic.accuracy >= 60 ? 'bg-warning' : 'bg-danger'
+                  topic.accuracy >= 75 ? 'bg-teal-400' :
+                  topic.accuracy >= 60 ? 'bg-yellow-500' : 'bg-red-500/80'
                 }`}
               />
             </div>

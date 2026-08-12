@@ -79,16 +79,16 @@ export function LeaderboardTable({ users, metric }: LeaderboardTableProps) {
                   </div>
                 </div>
               </td>
-              <td className={`px-6 py-4 text-right font-medium ${metric === 'XP' ? 'text-foreground' : 'text-foreground-muted'}`}>
+              <td className={`px-6 py-4 text-right font-medium ${metric === 'XP' ? 'text-yellow-500' : 'text-foreground-muted'}`}>
                 {user.xp.toLocaleString()}
               </td>
-              <td className={`px-6 py-4 text-right font-medium ${metric === 'Accuracy' ? 'text-foreground' : 'text-foreground-muted'}`}>
+              <td className={`px-6 py-4 text-right font-medium ${metric === 'Accuracy' ? 'text-success' : 'text-foreground-muted'}`}>
                 {user.accuracy}%
               </td>
-              <td className={`px-6 py-4 text-right font-medium ${metric === 'XLM' ? 'text-success' : 'text-foreground-muted'}`}>
+              <td className={`px-6 py-4 text-right font-medium ${metric === 'XLM' ? 'text-gold' : 'text-foreground-muted'}`}>
                 {user.xlmEarned} XLM
               </td>
-              <td className={`px-6 py-4 text-right font-medium ${metric === 'Challenges' ? 'text-foreground' : 'text-foreground-muted'}`}>
+              <td className={`px-6 py-4 text-right font-medium ${metric === 'Challenges' ? 'text-primary' : 'text-foreground-muted'}`}>
                 {user.challengesCompleted}
               </td>
             </motion.tr>
@@ -122,9 +122,9 @@ export function LeaderboardTable({ users, metric }: LeaderboardTableProps) {
           </div>
           
           <div className="text-right shrink-0">
-            {metric === "XP" && <div className="font-bold text-primary">{user.xp.toLocaleString()} <span className="text-xs">XP</span></div>}
-            {metric === "Accuracy" && <div className="font-bold text-primary">{user.accuracy}%</div>}
-            {metric === "XLM" && <div className="font-bold text-success">{user.xlmEarned} <span className="text-xs">XLM</span></div>}
+            {metric === "XP" && <div className="font-bold text-yellow-500">{user.xp.toLocaleString()} <span className="text-xs">XP</span></div>}
+            {metric === "Accuracy" && <div className="font-bold text-success">{user.accuracy}%</div>}
+            {metric === "XLM" && <div className="font-bold text-gold">{user.xlmEarned} <span className="text-xs">XLM</span></div>}
             {metric === "Challenges" && <div className="font-bold text-primary">{user.challengesCompleted} <span className="text-xs">Qs</span></div>}
             
             {/* Show a secondary metric as context depending on primary */}

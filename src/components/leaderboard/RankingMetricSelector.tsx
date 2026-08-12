@@ -27,7 +27,7 @@ export function RankingMetricSelector({ selected, onChange }: RankingMetricSelec
             className={`
               flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all
               ${isActive 
-                ? "bg-primary/20 text-primary border-primary/30" 
+                ? "bg-primary/10 text-primary border-primary/20" 
                 : "bg-surface text-foreground-muted border-border-subtle hover:bg-surface-elevated hover:text-foreground"}
               border
             `}

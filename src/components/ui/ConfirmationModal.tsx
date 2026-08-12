@@ -38,7 +38,7 @@ export function ConfirmationModal({
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="bg-card border border-border-strong rounded-3xl p-6 md:p-8 w-full max-w-lg relative z-10 shadow-2xl overflow-hidden"
+            className="bg-card border border-border-subtle rounded-3xl p-6 md:p-8 w-full max-w-lg relative z-10 shadow-xl overflow-hidden"
           >
             <button 
               onClick={onClose}
@@ -59,13 +59,13 @@ export function ConfirmationModal({
             <div className="flex gap-4">
               <button 
                 onClick={onClose}
-                className="flex-1 py-3 rounded-xl font-semibold text-foreground bg-surface hover:bg-surface-elevated transition-colors border border-border-strong"
+                className="flex-1 py-3 rounded-xl font-semibold text-foreground bg-surface hover:bg-surface-elevated transition-colors border border-border-subtle"
               >
                 {cancelText}
               </button>
               <button 
                 onClick={onConfirm}
-                className={`flex-1 py-3 rounded-xl font-semibold text-white transition-all shadow-[0_0_20px_rgba(0,0,0,0.1)] ${isDanger ? 'bg-danger hover:bg-danger/90' : 'bg-primary hover:bg-primary/90'}`}
+                className={`flex-1 py-3 rounded-xl font-semibold text-[#17120F] transition-all shadow-sm ${isDanger ? 'bg-danger text-white hover:opacity-90' : 'bg-gold hover:opacity-90'}`}
               >
                 {confirmText}
               </button>

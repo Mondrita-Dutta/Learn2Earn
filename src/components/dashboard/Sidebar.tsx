@@ -24,14 +24,14 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
   const location = useLocation()
 
   const navItems = [
-    { name: "Dashboard", href: "/dashboard", icon: <LayoutDashboard className="w-5 h-5" /> },
-    { name: "AI Topic Challenges", href: "/dashboard/challenges", icon: <Swords className="w-5 h-5" /> },
-    { name: "Leaderboard", href: "/dashboard/leaderboard", icon: <Trophy className="w-5 h-5" /> },
-    { name: "Rewards", href: "/dashboard/rewards", icon: <Coins className="w-5 h-5" /> },
-    { name: "Badges", href: "/dashboard/badges", icon: <Medal className="w-5 h-5" /> },
-    { name: "Quiz History", href: "/dashboard/history", icon: <History className="w-5 h-5" /> },
-    { name: "Profile", href: "/dashboard/profile", icon: <User className="w-5 h-5" /> },
-    { name: "Settings", href: "/dashboard/settings", icon: <Settings className="w-5 h-5" /> },
+    { name: "Dashboard", href: "/dashboard", icon: <LayoutDashboard className="w-5 h-5" />, accent: "text-foreground" },
+    { name: "AI Topic Challenges", href: "/dashboard/challenges", icon: <Swords className="w-5 h-5" />, accent: "text-primary" },
+    { name: "Leaderboard", href: "/dashboard/leaderboard", icon: <Trophy className="w-5 h-5" />, accent: "text-gold" },
+    { name: "Rewards", href: "/dashboard/rewards", icon: <Coins className="w-5 h-5" />, accent: "text-gold" },
+    { name: "Badges", href: "/dashboard/badges", icon: <Medal className="w-5 h-5" />, accent: "text-yellow" },
+    { name: "Quiz History", href: "/dashboard/history", icon: <History className="w-5 h-5" />, accent: "text-foreground" },
+    { name: "Profile", href: "/dashboard/profile", icon: <User className="w-5 h-5" />, accent: "text-foreground" },
+    { name: "Settings", href: "/dashboard/settings", icon: <Settings className="w-5 h-5" />, accent: "text-foreground" },
   ]
 
   return (
@@ -50,17 +50,17 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
       </AnimatePresence>
 
       <aside className={`
-        w-64 h-screen border-r border-border-subtle bg-background/95 lg:bg-background/50 backdrop-blur-xl flex flex-col 
+        w-64 h-screen border-r border-border-subtle bg-background lg:bg-background/90 backdrop-blur-xl flex flex-col 
         fixed left-0 top-0 z-50 transition-transform duration-300 ease-in-out
         ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
       `}>
         {/* Logo */}
-        <div className="h-16 flex items-center justify-between px-6 border-b border-border-subtle shrink-0">
+        <div className="h-20 flex items-center justify-between px-6 shrink-0">
           <Link to="/" onClick={onClose} className="flex items-center gap-2 group">
-            <div className="bg-primary/10 p-2 rounded-xl group-hover:bg-primary/20 transition-colors">
-              <BrainCircuit className="w-5 h-5 text-primary" />
+            <div className="p-1.5 transition-colors">
+              <BrainCircuit className="w-6 h-6 text-primary" strokeWidth={2.5} />
             </div>
-            <span className="font-bold text-lg tracking-tight">Learn2Earn</span>
+            <span className="font-bold text-xl tracking-tight">Learn2Earn</span>
           </Link>
           <button 
             onClick={onClose}
@@ -71,7 +71,7 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
         </div>
 
       {/* Nav Items */}
-      <nav className="flex-1 overflow-y-auto py-6 px-4 flex flex-col gap-2">
+      <nav className="flex-1 overflow-y-auto py-2 px-4 flex flex-col gap-1.5">
         {navItems.map((item) => {
           const isActive = item.href === "/dashboard" 
             ? location.pathname === "/dashboard" 
@@ -81,20 +81,12 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
             <Link
               key={item.name}
               to={item.href}
-              className="relative px-4 py-3 rounded-xl flex items-center gap-3 text-sm font-medium transition-colors group"
+              className={`relative px-4 py-3 rounded-xl flex items-center gap-3 text-sm font-medium transition-all group ${isActive ? 'bg-surface-elevated text-foreground' : 'text-foreground-muted hover:text-foreground hover:bg-surface'}`}
             >
-              {isActive && (
-                <motion.div
-                  layoutId="active-nav"
-                  className="absolute inset-0 bg-primary/10 border border-primary/20 rounded-xl"
-                  initial={false}
-                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                />
-              )}
-              <div className={`relative z-10 transition-colors ${isActive ? "text-primary" : "text-foreground-muted group-hover:text-foreground"}`}>
+              <div className={`relative z-10 transition-colors ${isActive ? item.accent : 'text-foreground-subtle group-hover:text-foreground-muted'}`}>
                 {item.icon}
               </div>
-              <span className={`relative z-10 transition-colors ${isActive ? "text-foreground" : "text-foreground-muted group-hover:text-foreground"}`}>
+              <span className={`relative z-10 transition-colors`}>
                 {item.name}
               </span>
             </Link>
@@ -103,20 +95,20 @@ export function Sidebar({ isOpen = false, onClose }: SidebarProps) {
       </nav>
 
       {/* Connected Wallet */}
-      <div className="p-4 border-t border-border-subtle">
-        <div className="bg-card border border-border-subtle p-4 rounded-xl flex flex-col gap-3">
+      <div className="p-4 mb-4">
+        <div className="bg-surface rounded-2xl p-4 flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-success animate-pulse" />
-              <span className="text-xs font-medium text-foreground-muted">Connected</span>
+              <div className="w-2 h-2 rounded-full bg-success opacity-80" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-foreground-subtle">Connected</span>
             </div>
             <ThemeToggle />
           </div>
           <div className="font-mono text-sm text-foreground-muted truncate">
             GB7R...4K9X
           </div>
-          <button className="flex items-center gap-2 text-xs text-danger hover:text-danger/80 transition-colors mt-1 font-medium">
-            <LogOut className="w-3 h-3" />
+          <button className="flex items-center gap-1.5 text-xs text-danger hover:text-danger-foreground transition-colors mt-2 font-medium w-max">
+            <LogOut className="w-3.5 h-3.5" />
             Disconnect
           </button>
         </div>

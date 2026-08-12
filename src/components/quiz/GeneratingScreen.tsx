@@ -34,13 +34,11 @@ export function GeneratingScreen({ onComplete }: GeneratingScreenProps) {
   }, [onComplete])
 
   return (
-    <div className="flex-1 flex flex-col items-center justify-center p-6 relative">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/20 blur-[100px] rounded-full pointer-events-none" />
-      
+    <div className="flex-1 flex flex-col items-center justify-center p-6 bg-background">
       <motion.div 
-        initial={{ opacity: 0, scale: 0.9 }}
+        initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="relative z-10 flex flex-col items-center max-w-md w-full"
+        className="flex flex-col items-center max-w-md w-full bg-card border border-border-subtle p-8 rounded-3xl shadow-xl"
       >
         <div className="relative mb-8">
           <motion.div 
@@ -48,7 +46,7 @@ export function GeneratingScreen({ onComplete }: GeneratingScreenProps) {
             transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
             className="absolute -inset-4 border border-primary/30 rounded-full border-dashed"
           />
-          <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center border border-primary/20 shadow-[0_0_30px_rgba(109,93,246,0.3)]">
+          <div className="w-20 h-20 bg-primary/5 rounded-full flex items-center justify-center border border-primary/20">
             <BrainCircuit className="w-10 h-10 text-primary" />
           </div>
         </div>

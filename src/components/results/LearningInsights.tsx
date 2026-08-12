@@ -40,10 +40,8 @@ export function LearningInsights({ insights }: LearningInsightsProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.4 }}
-      className="bg-card border border-border-subtle rounded-3xl p-6 relative overflow-hidden"
+      className="bg-card border border-border-subtle rounded-3xl p-6 relative overflow-hidden shadow-sm"
     >
-      <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-[50px] rounded-full pointer-events-none" />
-      
       <div className="flex items-center justify-between mb-6 relative z-10">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">

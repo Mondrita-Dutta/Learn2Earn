@@ -32,9 +32,7 @@ export function BadgesSection({ badges }: BadgesSectionProps) {
     >
       {/* Newly Unlocked */}
       {unlockedBadges.length > 0 && (
-        <div className="bg-card border border-border-subtle rounded-3xl p-6 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-warning/5 blur-[50px] rounded-full pointer-events-none" />
-          
+        <div className="bg-card border border-border-subtle rounded-3xl p-6 relative overflow-hidden shadow-sm">
           <div className="flex items-center gap-3 mb-6 relative z-10">
             <div className="w-10 h-10 rounded-xl bg-warning/10 flex items-center justify-center">
               <Medal className="w-5 h-5 text-warning" />
@@ -54,8 +52,7 @@ export function BadgesSection({ badges }: BadgesSectionProps) {
                 transition={{ type: "spring", stiffness: 200, delay: 0.8 }}
                 className="bg-warning/5 border border-warning/20 rounded-2xl p-4 flex items-start gap-4 relative overflow-hidden"
               >
-                <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-30 mix-blend-overlay pointer-events-none" />
-                <div className="w-12 h-12 rounded-xl bg-warning/10 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(var(--warning-rgb),0.3)]">
+                <div className="w-12 h-12 rounded-xl bg-warning/10 flex items-center justify-center shrink-0">
                   {getIcon(badge.icon)}
                 </div>
                 <div>

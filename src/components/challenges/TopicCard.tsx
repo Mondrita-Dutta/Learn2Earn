@@ -18,25 +18,25 @@ export function TopicCard({ topic, index, isSelected, onClick }: TopicCardProps)
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.05 }}
       onClick={onClick}
-      className={`relative p-5 rounded-2xl cursor-pointer transition-all duration-300 group overflow-hidden ${
+      className={`relative p-6 rounded-2xl cursor-pointer transition-all duration-300 group overflow-hidden ${
         isSelected 
-          ? "bg-primary/10 border-primary shadow-[0_0_30px_rgba(109,93,246,0.15)]" 
-          : "bg-card border-border-subtle hover:border-border-strong hover:bg-surface"
+          ? "bg-primary/5 border-primary shadow-sm" 
+          : "bg-surface border-border-subtle hover:border-primary/40 hover:bg-surface-elevated hover:shadow-md hover:-translate-y-0.5"
       } border`}
     >
-      {/* Hover Gradient Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+      {/* Hover Accent */}
+      <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
       <div className="relative z-10">
-        <div className="flex items-start justify-between mb-4">
-          <div className={`p-3 rounded-xl ${isSelected ? 'bg-primary/20 text-primary' : 'bg-surface text-foreground-muted group-hover:text-foreground group-hover:bg-surface-elevated'} transition-colors`}>
+        <div className="flex items-start justify-between mb-5">
+          <div className={`p-3 rounded-xl ${isSelected ? 'bg-primary/10 text-primary' : 'bg-card border border-border-subtle text-foreground-muted group-hover:text-primary group-hover:border-primary/20'} transition-colors`}>
             <Icon className="w-6 h-6" />
           </div>
-          <div className={`text-xs font-medium px-2.5 py-1 rounded-full ${
-            topic.difficulty === 'Beginner' ? 'bg-success/10 text-success' :
-            topic.difficulty === 'Intermediate' ? 'bg-warning/10 text-warning' :
-            topic.difficulty === 'Advanced' ? 'bg-danger/10 text-danger' :
-            'bg-secondary-accent/10 text-secondary-accent'
+          <div className={`text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider ${
+            topic.difficulty === 'Beginner' ? 'bg-success/10 text-success border border-success/20' :
+            topic.difficulty === 'Intermediate' ? 'bg-warning/10 text-warning border border-warning/20' :
+            topic.difficulty === 'Advanced' ? 'bg-danger/10 text-danger border border-danger/20' :
+            'bg-border-subtle text-foreground-muted'
           }`}>
             {topic.difficulty}
           </div>

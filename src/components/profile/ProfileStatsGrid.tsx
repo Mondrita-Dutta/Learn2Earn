@@ -8,14 +8,14 @@ interface ProfileStatsGridProps {
 
 export function ProfileStatsGrid({ stats }: ProfileStatsGridProps) {
   const statCards = [
-    { label: "Challenges", value: stats.challengesCompleted, icon: Swords, color: "text-primary", bg: "bg-primary/10" },
-    { label: "Accuracy", value: `${stats.averageAccuracy}%`, icon: Target, color: "text-info", bg: "bg-info/10" },
-    { label: "Total XP", value: stats.totalXp.toLocaleString(), icon: Zap, color: "text-warning", bg: "bg-warning/10" },
-    { label: "XLM Earned", value: stats.totalXlmEarned.toLocaleString(), icon: Coins, color: "text-success", bg: "bg-success/10" },
-    { label: "Current Streak", value: `${stats.currentStreak} Days`, icon: Flame, color: "text-orange-500", bg: "bg-orange-500/10" },
-    { label: "Best Streak", value: `${stats.bestStreak} Days`, icon: Trophy, color: "text-yellow-500", bg: "bg-yellow-500/10" },
-    { label: "Badges", value: stats.badgesEarned, icon: Medal, color: "text-purple-500", bg: "bg-purple-500/10" },
-    { label: "Learning Time", value: `${stats.totalLearningTimeHours}h`, icon: Clock, color: "text-blue-400", bg: "bg-blue-400/10" },
+    { label: "Challenges", value: stats.challengesCompleted, icon: Swords, color: "text-teal-400", bg: "bg-teal-400/10" },
+    { label: "Accuracy", value: `${stats.averageAccuracy}%`, icon: Target, color: "text-success", bg: "bg-success/10" },
+    { label: "Total XP", value: stats.totalXp.toLocaleString(), icon: Zap, color: "text-yellow-500", bg: "bg-yellow-500/10" },
+    { label: "XLM Earned", value: stats.totalXlmEarned.toLocaleString(), icon: Coins, color: "text-gold", bg: "bg-gold/10" },
+    { label: "Current Streak", value: `${stats.currentStreak} Days`, icon: Flame, color: "text-foreground-muted", bg: "bg-surface-elevated" },
+    { label: "Best Streak", value: `${stats.bestStreak} Days`, icon: Trophy, color: "text-foreground-muted", bg: "bg-surface-elevated" },
+    { label: "Badges", value: stats.badgesEarned, icon: Medal, color: "text-teal-400", bg: "bg-teal-400/10" },
+    { label: "Learning Time", value: `${stats.totalLearningTimeHours}h`, icon: Clock, color: "text-foreground-muted", bg: "bg-surface-elevated" },
   ]
 
   return (

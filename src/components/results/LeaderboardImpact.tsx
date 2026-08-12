@@ -30,10 +30,8 @@ export function LeaderboardImpact({ leaderboard }: LeaderboardImpactProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.7 }}
-      className="bg-card border border-border-subtle rounded-3xl p-6 relative overflow-hidden h-full flex flex-col"
+      className="bg-card border border-border-subtle rounded-3xl p-6 relative overflow-hidden h-full flex flex-col shadow-sm"
     >
-      <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 blur-[50px] rounded-full pointer-events-none" />
-      
       <div className="flex items-center gap-3 mb-8 relative z-10">
         <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
           <Trophy className="w-5 h-5 text-primary" />

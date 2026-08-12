@@ -19,13 +19,13 @@ export function LeaderboardPeriodSelector({ selected, onChange }: LeaderboardPer
             onClick={() => onChange(period)}
             className={`
               relative flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-medium transition-colors
-              ${isActive ? "text-foreground" : "text-foreground-muted hover:text-foreground"}
+              ${isActive ? "text-yellow-500" : "text-foreground-muted hover:text-foreground"}
             `}
           >
             {isActive && (
               <motion.div
                 layoutId="active-period"
-                className="absolute inset-0 bg-primary/20 border border-primary/30 rounded-xl"
+                className="absolute inset-0 bg-yellow-500/10 border border-yellow-500/20 rounded-xl"
                 initial={false}
                 transition={{ type: "spring", stiffness: 400, damping: 30 }}
               />

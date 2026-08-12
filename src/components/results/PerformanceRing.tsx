@@ -15,13 +15,17 @@ export function PerformanceRing({
   const circumference = radius * 2 * Math.PI
   const offset = circumference - (accuracy / 100) * circumference
 
+  let colorClass = "text-danger"
+  if (accuracy >= 80) colorClass = "text-success"
+  else if (accuracy >= 50) colorClass = "text-warning"
+
   return (
     <div className="relative flex items-center justify-center" style={{ width: size, height: size }}>
       <svg
         width={size}
         height={size}
         viewBox={`0 0 ${size} ${size}`}
-        className="transform -rotate-90 drop-shadow-2xl"
+        className="transform -rotate-90"
       >
         {/* Background Track */}
         <circle
@@ -42,7 +46,7 @@ export function PerformanceRing({
           stroke="currentColor"
           strokeWidth={strokeWidth}
           strokeLinecap="round"
-          className="text-primary drop-shadow-[0_0_15px_rgba(var(--primary-rgb),0.5)]"
+          className={`${colorClass}`}
           initial={{ strokeDasharray: circumference, strokeDashoffset: circumference }}
           animate={{ strokeDashoffset: offset }}
           transition={{ duration: 1.5, ease: "easeOut", delay: 0.2 }}

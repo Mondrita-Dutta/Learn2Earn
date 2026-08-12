@@ -19,7 +19,7 @@ export function QuestionReview({ questions }: QuestionReviewProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.5 }}
-      className="bg-card border border-border-subtle rounded-3xl p-6"
+      className="bg-card border border-border-subtle rounded-3xl p-6 shadow-sm"
     >
       <div className="flex items-center gap-3 mb-6">
         <div className="w-10 h-10 rounded-xl bg-surface flex items-center justify-center border border-border-strong">
@@ -41,11 +41,11 @@ export function QuestionReview({ questions }: QuestionReviewProps) {
           
           if (result.isCorrect) {
             statusIcon = <CheckCircle2 className="w-5 h-5 text-success" />
-            statusColor = "border-success/20 bg-success/5"
+            statusColor = "border-success/20 bg-success/10"
             textColor = "text-success"
           } else if (!result.isSkipped) {
             statusIcon = <XCircle className="w-5 h-5 text-danger" />
-            statusColor = "border-danger/20 bg-danger/5"
+            statusColor = "border-danger/20 bg-danger/10"
             textColor = "text-danger"
           }
 
@@ -55,7 +55,7 @@ export function QuestionReview({ questions }: QuestionReviewProps) {
           return (
             <div 
               key={result.question.id}
-              className={`border rounded-2xl overflow-hidden transition-colors ${isExpanded ? 'border-border-strong bg-surface' : 'border-border-subtle bg-transparent'}`}
+              className={`border rounded-2xl overflow-hidden transition-colors ${isExpanded ? 'border-border-strong bg-surface' : 'border-border-subtle bg-surface/50'}`}
             >
               <button 
                 onClick={() => toggleExpand(result.question.id)}

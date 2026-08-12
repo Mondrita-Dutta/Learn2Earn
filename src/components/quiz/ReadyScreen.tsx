@@ -2,6 +2,7 @@ import { motion } from "framer-motion"
 import { ShieldCheck, Play, ArrowLeft, Clock, Coins } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 import type { Topic } from "@/lib/dummy-topics"
+import { Button } from "@/components/ui/Button"
 
 interface ReadyScreenProps {
   topic: Topic
@@ -16,15 +17,13 @@ export function ReadyScreen({ topic, difficulty, questionCount, fee, reward, onS
   const navigate = useNavigate()
 
   return (
-    <div className="flex-1 flex flex-col items-center justify-center p-6 relative">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-success/10 blur-[100px] rounded-full pointer-events-none" />
-      
+    <div className="flex-1 flex flex-col items-center justify-center p-6 bg-background">
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative z-10 flex flex-col items-center max-w-md w-full bg-card border border-border-strong p-8 rounded-3xl shadow-2xl"
+        className="flex flex-col items-center max-w-md w-full bg-card border border-border-subtle p-8 rounded-3xl shadow-xl"
       >
-        <div className="w-16 h-16 bg-success/20 rounded-full flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(34,197,94,0.3)]">
+        <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mb-6">
           <ShieldCheck className="w-8 h-8 text-success" />
         </div>
 
@@ -69,25 +68,27 @@ export function ReadyScreen({ topic, difficulty, questionCount, fee, reward, onS
         </div>
 
         <div className="flex w-full gap-4">
-          <button 
+          <Button 
             onClick={() => {
               sessionStorage.removeItem('quizState')
               sessionStorage.removeItem('quizFlowState')
               sessionStorage.removeItem('quizQuestions')
               navigate('/dashboard/challenges')
             }}
-            className="flex-1 py-4 rounded-xl font-semibold text-foreground bg-surface hover:bg-surface-elevated transition-colors border border-border-strong flex items-center justify-center gap-2"
+            variant="outline"
+            className="flex-1 py-4"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4 mr-2" />
             Go Back
-          </button>
-          <button 
+          </Button>
+          <Button 
             onClick={onStart}
-            className="flex-[2] flex items-center justify-center gap-2 py-4 rounded-xl font-semibold text-white bg-primary hover:bg-primary/90 transition-all shadow-[0_0_20px_rgba(109,93,246,0.3)] hover:shadow-[0_0_30px_rgba(109,93,246,0.5)]"
+            variant="primary"
+            className="flex-[2] py-4"
           >
             Start Challenge
-            <Play className="w-4 h-4" />
-          </button>
+            <Play className="w-4 h-4 ml-2" />
+          </Button>
         </div>
       </motion.div>
     </div>
