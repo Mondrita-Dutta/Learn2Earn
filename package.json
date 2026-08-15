@@ -1,44 +1,40 @@
 {
-    "name": "tmp-app",
-    "private": true,
-    "version": "0.0.0",
-    "type": "module",
-    "scripts": {
-        "dev": "vite",
-        "build": "tsc -b && vite build",
-        "lint": "oxlint",
-        "preview": "vite preview",
-        "server": "tsx server/index.ts",
-        "start": "concurrently \"npm run server\" \"npm run dev\""
-    },
-    "dependencies": {
-        "clsx": "^2.1.1",
-        "cors": "^2.8.6",
-        "dotenv": "^17.4.2",
-        "express": "^5.2.1",
-        "framer-motion": "^12.43.0",
-        "lucide-react": "^1.28.0",
-        "mongoose": "^9.9.2",
-        "react": "^19.2.8",
-        "react-dom": "^19.2.8",
-        "react-router-dom": "^7.18.2",
-        "tailwind-merge": "^3.6.0"
-    },
-    "devDependencies": {
-        "@tailwindcss/vite": "^4.3.3",
-        "@types/cors": "^2.8.19",
-        "@types/express": "^5.0.6",
-        "@types/node": "^24.13.3",
-        "@types/react": "^19.2.17",
-        "@types/react-dom": "^19.2.3",
-        "@vitejs/plugin-react": "^6.0.4",
-        "autoprefixer": "^10.5.4",
-        "concurrently": "^10.0.4",
-        "oxlint": "^1.75.0",
-        "postcss": "^8.5.25",
-        "tailwindcss": "^4.3.3",
-        "tsx": "^4.23.12",
-        "typescript": "~6.0.2",
-        "vite": "^8.2.0"
-    }
+    "name":  "tmp-app",
+    "private":  true,
+    "version":  "0.0.0",
+    "type":  "module",
+    "scripts":  {
+                    "dev":  "vite",
+                    "build":  "tsc -b \u0026\u0026 vite build",
+                    "lint":  "oxlint",
+                    "preview":  "vite preview",
+                    "backend":  "cd backend \u0026\u0026 venv\\Scripts\\uvicorn.exe app.main:app --reload",
+                    "start":  "concurrently \"npm run backend\" \"npm run dev\""
+                },
+    "dependencies":  {
+                         "clsx":  "^2.1.1",
+                         "framer-motion":  "^12.43.0",
+                         "lucide-react":  "^1.28.0",
+                         "react":  "^19.2.8",
+                         "react-dom":  "^19.2.8",
+                         "react-router-dom":  "^7.18.2",
+                         "tailwind-merge":  "^3.6.0"
+                     },
+    "devDependencies":  {
+                            "@tailwindcss/vite":  "^4.3.3",
+                            "@types/cors":  "^2.8.19",
+                            "@types/express":  "^5.0.6",
+                            "@types/node":  "^24.13.3",
+                            "@types/react":  "^19.2.17",
+                            "@types/react-dom":  "^19.2.3",
+                            "@vitejs/plugin-react":  "^6.0.4",
+                            "autoprefixer":  "^10.5.4",
+                            "concurrently":  "^10.0.4",
+                            "oxlint":  "^1.75.0",
+                            "postcss":  "^8.5.25",
+                            "tailwindcss":  "^4.3.3",
+                            "tsx":  "^4.23.12",
+                            "typescript":  "~6.0.2",
+                            "vite":  "^8.2.0"
+                        }
 }
