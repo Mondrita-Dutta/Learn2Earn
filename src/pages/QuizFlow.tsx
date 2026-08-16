@@ -1,12 +1,11 @@
-import { useState, useEffect } from "react"
+﻿import { useState, useEffect,  useRef } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
-import { GeneratingScreen } from "@/components/quiz/GeneratingScreen"
+import { GeneratingScreen } from "@/�omponents/quiz/GeneratingScreen"
 import { ReadyScreen } from "@/components/quiz/ReadyScreen"
 import { ActiveQuiz } from "@/components/quiz/ActiveQuiz"
 import { EvaluatingScreen } from "@/components/quiz/EvaluatingScreen"
 import { ResultsLayout } from "@/components/results"
-import { generateDummyQuiz } from "@/lib/dummy-quiz"
-import { generateMockResult, type QuizResult } from "@/lib/mock-results"
+import { generateMockResult,   type QuizResult } from "@/lib/mock-results"
 import type { QuizQuestion } from "@/lib/dummy-quiz"
 
 type FlowState = "generating" | "ready" | "active" | "evaluating" | "results"
@@ -66,6 +65,9 @@ export function QuizFlow() {
     return null
   })
 
+  const [errorMsg, setErrorMsg] = useState<string | null>(null)
+  const isGeneratingRef = useRef(false)
+
   useEffect(() => {
     if (!state?.topic) {
       navigate("/dashboard/challenges")
@@ -85,6 +87,61 @@ export function QuizFlow() {
     }
   }, [flowState, questions, answers, quizResult])
 
+  // AI Integration: Fetch questions when in 'generating' state
+  useEffect(() => {
+    if (flowState === "generating" && state?.topic && !errorMsg && questions.length === 0 && !isGeneratingRef.current) {
+      isGeneratingRef.current = true;
+      let isMounted = true;
+
+      const fetchQuestions = async () => {
+        try {
+          const response = await fetch("http://localhost:8000/api/ai/generate-questions", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              topic: state.topic.name,
+              difficulty: state.difficulty || "Medium",
+              questionCount: state.questionCount || 5
+            })
+          });
+
+          if (!response.ok) {
+            const errData = await response.json().catch(() => null);
+            throw new Error(errData?.detail || "Failed to generate challenge. Please try again.");
+          }
+
+          const data = await response.json();
+          if (isMounted) {
+            const formattedQs: QuizQuestion[] = data.questions.map((q: any, i: number) => {
+              const correctAnswerIdx = q.options.findIndex((opt: any) => opt.id === q.correctOptionId);
+              return {
+                id: `q-${i + 1}`,
+                text: q.question,
+                options: q.options.map((opt: any) => opt.text),
+                correctAnswer: correctAnswerIdx !== -1 ? correctAnswerIdx : 0,
+                explanation: q.explanation
+              };
+            });
+            setQuestions(formattedQs);
+          }
+        } catch (err: any) {
+          if (isMounted) {
+            setErrorMsg(err.message || "Unable to generate the challenge right now. Please try again.");
+          }
+        } finally {
+          if (isMounted) {
+            isGeneratingRef.current = false;
+          }
+        }
+      };
+
+      fetchQuestions();
+      return () => { isMounted = false };
+    }
+  }, [flowState, state, errorMsg, questions.length]);
+
   if (!state?.topic) return null
 
   const cleanupAndExit = () => {
@@ -97,12 +154,6 @@ export function QuizFlow() {
   }
 
   const handleGenerationComplete = () => {
-    const generated = generateDummyQuiz(
-      state.questionCount || 5, 
-      state.topic.id, 
-      state.difficulty || "Medium"
-    )
-    setQuestions(generated)
     setFlowState("ready")
   }
 
@@ -136,13 +187,21 @@ export function QuizFlow() {
     setQuestions([])
     setAnswers({})
     setQuizResult(null)
+    setErrorMsg(null)
+    isGeneratingRef.current = false
     setFlowState("generating")
   }
 
   return (
     <div className="w-full h-full flex flex-col p-4 md:p-6 lg:p-8 overflow-y-auto overflow-x-hidden">
       {flowState === "generating" && (
-        <GeneratingScreen onComplete={handleGenerationComplete} />
+        <GeneratingScreen 
+          onComplete={handleGenerationComplete} 
+          isReady={questions.length > 0} 
+          error={errorMsg}
+          onRetry={handleRetry}
+          onExit={cleanupAndExit}
+        />
       )}
       
       {flowState === "ready" && (

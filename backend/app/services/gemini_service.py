@@ -2,6 +2,7 @@ import os
 from google import genai
 from google.genai import types
 from fastapi import HTTPException
+from app.core.config import settings
 
 # Import the Pydantic schema we just created!
 from app.schemas.ai import AIGeneratedQuizResponse
@@ -10,7 +11,8 @@ GEMINI_MODEL = "gemini-3.5-flash"
 
 class GeminiService:
     def __init__(self):
-        api_key = os.getenv("GEMINI_API_KEY")
+        # We grab the API key from our FastAPI settings!
+        api_key = settings.GEMINI_API_KEY
         if not api_key:
             raise ValueError("GEMINI_API_KEY environment variable is not set!")
         
@@ -55,16 +57,14 @@ class GeminiService:
                 config=types.GenerateContentConfig(
                     system_instruction=system_instruction,
                     response_mime_type="application/json",
-                    response_schema=AIGeneratedQuizResponse, # Forces Gemini to use our Pydantic schema!
-                    temperature=0.7, # A good balance between creativity and strict accuracy
+                    response_schema=AIGeneratedQuizResponse, 
+                    temperature=0.7, 
                 ),
             )
             
-            # The SDK automatically parses the JSON into our AIGeneratedQuizResponse object!
             return response.parsed
             
         except Exception as e:
-            # Clean error handling that doesn't expose internal stack traces
             print(f"Gemini Generation Error: {str(e)}")
             raise HTTPException(status_code=503, detail="Failed to generate AI questions. Please try again.")
 
