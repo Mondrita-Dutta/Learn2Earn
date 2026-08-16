@@ -1,6 +1,6 @@
 ﻿import { useState, useEffect,  useRef } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
-import { GeneratingScreen } from "@/�omponents/quiz/GeneratingScreen"
+import { GeneratingScreen } from "@/components/quiz/GeneratingScreen"
 import { ReadyScreen } from "@/components/quiz/ReadyScreen"
 import { ActiveQuiz } from "@/components/quiz/ActiveQuiz"
 import { EvaluatingScreen } from "@/components/quiz/EvaluatingScreen"
@@ -91,10 +91,10 @@ export function QuizFlow() {
   useEffect(() => {
     if (flowState === "generating" && state?.topic && !errorMsg && questions.length === 0 && !isGeneratingRef.current) {
       isGeneratingRef.current = true;
-      let isMounted = true;
-
+      
       const fetchQuestions = async () => {
         try {
+          console.log("Fetching questions from backend...");
           const response = await fetch("http://localhost:8000/api/ai/generate-questions", {
             method: "POST",
             headers: {
@@ -107,38 +107,39 @@ export function QuizFlow() {
             })
           });
 
+          console.log("Backend response received:", response.status);
+          
           if (!response.ok) {
             const errData = await response.json().catch(() => null);
             throw new Error(errData?.detail || "Failed to generate challenge. Please try again.");
           }
 
           const data = await response.json();
-          if (isMounted) {
-            const formattedQs: QuizQuestion[] = data.questions.map((q: any, i: number) => {
-              const correctAnswerIdx = q.options.findIndex((opt: any) => opt.id === q.correctOptionId);
-              return {
-                id: `q-${i + 1}`,
-                text: q.question,
-                options: q.options.map((opt: any) => opt.text),
-                correctAnswer: correctAnswerIdx !== -1 ? correctAnswerIdx : 0,
-                explanation: q.explanation
-              };
-            });
-            setQuestions(formattedQs);
-          }
+          console.log("Backend data parsed:", data);
+          
+          const formattedQs: QuizQuestion[] = data.questions.map((q: any, i: number) => {
+            return {
+              id: `q-${i + 1}`,
+              type: "mcq",
+              question: q.question,
+              options: q.options,
+              correctOptionId: q.correctOptionId,
+              category: state.topic.name,
+              difficulty: state.difficulty || "Medium",
+              explanation: q.explanation
+            };
+          });
+          
+          console.log("Setting formatted questions:", formattedQs);
+          setQuestions(formattedQs);
         } catch (err: any) {
-          if (isMounted) {
-            setErrorMsg(err.message || "Unable to generate the challenge right now. Please try again.");
-          }
-        } finally {
-          if (isMounted) {
-            isGeneratingRef.current = false;
-          }
+          console.error("Fetch error:", err);
+          setErrorMsg(err.message || "Unable to generate the challenge right now. Please try again.");
         }
       };
 
       fetchQuestions();
-      return () => { isMounted = false };
+      // No cleanup aborts for now to ensure state is set regardless of StrictMode unmounts
     }
   }, [flowState, state, errorMsg, questions.length]);
 

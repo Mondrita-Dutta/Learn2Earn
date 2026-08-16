@@ -129,7 +129,7 @@ export function GeneratingScreen({ onComplete, isReady, error, onRetry, onExit }
                 ) : (
                   <Circle className="w-5 h-5 text-zinc-600" />
                 )}
-                <span className={	ext-sm font-medium }>
+                <span className={`text-sm font-medium ${isCurrent ? "text-white" : "text-zinc-500"}`}>
                   {step}
                 </span>
                 {isCurrent && (
@@ -150,7 +150,7 @@ export function GeneratingScreen({ onComplete, isReady, error, onRetry, onExit }
           <motion.div 
             className="h-full bg-primary"
             initial={{ width: "0%" }}
-            animate={{ width: ${((currentStep + 1) / steps.length) * 100}% }}
+            animate={{ width: `${((currentStep + 1) / steps.length) * 100}%` }}
             transition={{ duration: 0.5 }}
           />
         </div>

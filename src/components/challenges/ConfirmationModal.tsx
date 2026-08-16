@@ -105,6 +105,10 @@ export function ConfirmationModal({
                 onClick={() => {
                   onClose()
                   const { icon, ...topicWithoutIcon } = topic
+                  sessionStorage.removeItem('quizQuestions')
+                  sessionStorage.removeItem('quizAnswers')
+                  sessionStorage.removeItem('quizResult')
+                  sessionStorage.removeItem('quizFlowState')
                   navigate(`/challenge/${topic.id}`, { 
                     state: { 
                       topic: topicWithoutIcon, 
