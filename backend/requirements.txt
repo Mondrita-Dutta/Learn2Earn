@@ -1,7 +1,9 @@
-﻿fastapi
+fastapi
 uvicorn[standard]
 motor
 pydantic
 pydantic-settings
 python-dotenv
 google-genai
+stellar-sdk
+requests

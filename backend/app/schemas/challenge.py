@@ -1,30 +1,32 @@
-﻿from pydantic import BaseModel, Field
-from typing import List, Optional
+from pydantic import BaseModel, Field
+from typing import List, Optional, Dict
 from datetime import datetime
 
-class Question(BaseModel):
+class AIQuizOption(BaseModel):
+    id: str
+    text: str
+
+class ChallengeQuestionSafe(BaseModel):
+    id: str
+    type: str = "mcq"
     question: str
-    options: List[str]
-    correctAnswer: int
-    explanation: Optional[str] = None
-
-class ChallengeBase(BaseModel):
-    title: str
-    description: str
+    options: List[AIQuizOption]
     category: str
-    entryFee: float = 0.0
-    rewardAmount: float = 0.0
-    timeLimit: int = 0
-    status: str = "active"
-    questions: List[Question]
+    difficulty: str
 
-class ChallengeCreate(ChallengeBase):
-    pass
+class ChallengeQuestionFull(ChallengeQuestionSafe):
+    correctOptionId: str
+    explanation: str
 
-class ChallengeInDB(ChallengeBase):
-    id: str = Field(alias="_id")
-    createdAt: datetime
-    updatedAt: datetime
+class ChallengeGenerateRequest(BaseModel):
+    topic: str
+    difficulty: str
+    questionCount: int
 
-    class Config:
-        populate_by_name = True
+class ChallengeGenerateResponse(BaseModel):
+    challengeId: str
+    questions: List[ChallengeQuestionSafe]
+
+class ChallengeSubmitRequest(BaseModel):
+    answers: Dict[str, str] = Field(description="Dictionary mapping question ID to selected option ID")
+    timeTakenMs: int = Field(default=0)

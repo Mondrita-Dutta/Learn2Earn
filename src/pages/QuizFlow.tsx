@@ -1,11 +1,11 @@
-﻿import { useState, useEffect,  useRef } from "react"
+import { useState, useEffect, useRef } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
 import { GeneratingScreen } from "@/components/quiz/GeneratingScreen"
 import { ReadyScreen } from "@/components/quiz/ReadyScreen"
 import { ActiveQuiz } from "@/components/quiz/ActiveQuiz"
 import { EvaluatingScreen } from "@/components/quiz/EvaluatingScreen"
 import { ResultsLayout } from "@/components/results"
-import { generateMockResult,   type QuizResult } from "@/lib/mock-results"
+import type { QuizResult } from "@/lib/mock-results"
 import type { QuizQuestion } from "@/lib/dummy-quiz"
 
 type FlowState = "generating" | "ready" | "active" | "evaluating" | "results"
@@ -39,6 +39,10 @@ export function QuizFlow() {
   const [flowState, setFlowState] = useState<FlowState>(() => {
     const savedFlow = sessionStorage.getItem('quizFlowState')
     return (savedFlow as FlowState) || "generating"
+  })
+
+  const [challengeId, setChallengeId] = useState<string | null>(() => {
+    return sessionStorage.getItem('quizChallengeId') || null
   })
 
   const [questions, setQuestions] = useState<QuizQuestion[]>(() => {
@@ -76,6 +80,9 @@ export function QuizFlow() {
 
   useEffect(() => {
     sessionStorage.setItem('quizFlowState', flowState)
+    if (challengeId) {
+      sessionStorage.setItem('quizChallengeId', challengeId)
+    }
     if (questions.length > 0) {
       sessionStorage.setItem('quizQuestions', JSON.stringify(questions))
     }
@@ -85,7 +92,7 @@ export function QuizFlow() {
     if (quizResult) {
       sessionStorage.setItem('quizResult', JSON.stringify(quizResult))
     }
-  }, [flowState, questions, answers, quizResult])
+  }, [flowState, challengeId, questions, answers, quizResult])
 
   // AI Integration: Fetch questions when in 'generating' state
   useEffect(() => {
@@ -94,8 +101,8 @@ export function QuizFlow() {
       
       const fetchQuestions = async () => {
         try {
-          console.log("Fetching questions from backend...");
-          const response = await fetch("http://localhost:8000/api/ai/generate-questions", {
+          console.log("Fetching challenge from backend...");
+          const response = await fetch("http://localhost:8000/api/challenges/generate", {
             method: "POST",
             headers: {
               "Content-Type": "application/json"
@@ -107,30 +114,23 @@ export function QuizFlow() {
             })
           });
 
-          console.log("Backend response received:", response.status);
-          
           if (!response.ok) {
             const errData = await response.json().catch(() => null);
             throw new Error(errData?.detail || "Failed to generate challenge. Please try again.");
           }
 
           const data = await response.json();
-          console.log("Backend data parsed:", data);
+          setChallengeId(data.challengeId);
           
-          const formattedQs: QuizQuestion[] = data.questions.map((q: any, i: number) => {
-            return {
-              id: `q-${i + 1}`,
-              type: "mcq",
-              question: q.question,
-              options: q.options,
-              correctOptionId: q.correctOptionId,
-              category: state.topic.name,
-              difficulty: state.difficulty || "Medium",
-              explanation: q.explanation
-            };
-          });
+          const formattedQs: QuizQuestion[] = data.questions.map((q: any) => ({
+            id: q.id,
+            type: q.type,
+            question: q.question,
+            options: q.options,
+            category: q.category,
+            difficulty: q.difficulty
+          }));
           
-          console.log("Setting formatted questions:", formattedQs);
           setQuestions(formattedQs);
         } catch (err: any) {
           console.error("Fetch error:", err);
@@ -139,7 +139,6 @@ export function QuizFlow() {
       };
 
       fetchQuestions();
-      // No cleanup aborts for now to ensure state is set regardless of StrictMode unmounts
     }
   }, [flowState, state, errorMsg, questions.length]);
 
@@ -148,6 +147,7 @@ export function QuizFlow() {
   const cleanupAndExit = () => {
     sessionStorage.removeItem('quizState')
     sessionStorage.removeItem('quizFlowState')
+    sessionStorage.removeItem('quizChallengeId')
     sessionStorage.removeItem('quizQuestions')
     sessionStorage.removeItem('quizAnswers')
     sessionStorage.removeItem('quizResult')
@@ -167,27 +167,61 @@ export function QuizFlow() {
     setFlowState("evaluating")
   }
 
+  // Evaluation Integration: Submit answers to backend
+  useEffect(() => {
+    if (flowState === "evaluating" && challengeId && !quizResult) {
+      const submitChallenge = async () => {
+        try {
+          const totalTimeMs = Object.keys(answers).length * 12000 // Mock time
+          
+          const response = await fetch(`http://localhost:8000/api/challenges/${challengeId}/submit`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              answers: answers,
+              timeTakenMs: totalTimeMs
+            })
+          });
+
+          if (!response.ok) {
+            const errData = await response.json().catch(() => null);
+            throw new Error(errData?.detail || "Failed to submit challenge.");
+          }
+
+          const resultData = await response.json();
+          setQuizResult(resultData as QuizResult);
+          setFlowState("results");
+        } catch (err: any) {
+          console.error("Submit error:", err);
+          setErrorMsg(err.message || "Failed to evaluate challenge. Please try again.");
+          setFlowState("generating");
+        }
+      };
+      
+      submitChallenge();
+    }
+  }, [flowState, challengeId, answers, quizResult]);
+
   const handleEvaluationComplete = () => {
-    const totalTimeMs = Object.keys(answers).length * 12000 // Mock total time
-    const result = generateMockResult(
-      state.topic.id,
-      state.difficulty || "Medium",
-      state.fee || 0,
-      questions,
-      answers,
-      totalTimeMs
-    )
-    setQuizResult(result)
-    setFlowState("results")
+    // This is called by EvaluatingScreen's timeout. 
+    // If backend finishes before 2s, this does nothing because we already transitioned to results.
+    // If backend takes longer, this waits until quizResult is set.
+    if (quizResult) {
+      setFlowState("results")
+    }
   }
 
   const handleRetry = () => {
     sessionStorage.removeItem('quizQuestions')
     sessionStorage.removeItem('quizAnswers')
     sessionStorage.removeItem('quizResult')
+    sessionStorage.removeItem('quizChallengeId')
     setQuestions([])
     setAnswers({})
     setQuizResult(null)
+    setChallengeId(null)
     setErrorMsg(null)
     isGeneratingRef.current = false
     setFlowState("generating")
